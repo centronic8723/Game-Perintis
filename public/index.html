@@ -49,9 +49,19 @@ body.kb #shBody{counter-reset:n}
 body.kb #shBody .it::before{counter-increment:n;content:counter(n);flex:none;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.12);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--mut)}
 #joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.75)}
 #tip{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;color:rgba(255,255,255,.7);pointer-events:none;text-shadow:0 1px 3px #000}
-#sheetWrap.kerja{background:rgba(4,6,12,.06)}#sheetWrap.kerja #sheet{max-height:54vh}#hud.dalam #stats,#hud.dalam #hint,#hud.dalam #zoomBtn,#hud.dalam #tip{display:none}
+#sheetWrap.kerja{background:rgba(4,6,12,.06)}#sheetWrap.kerja #sheet{max-height:60vh}#hud.dalam #stats,#hud.dalam #hint,#hud.dalam #zoomBtn,#hud.dalam #tip{display:none}
 .ketik{display:flex;gap:8px;margin:0 0 14px}.ketik .inp{margin:0;flex:1;min-width:0;font-weight:600}.ketik button{border:0;border-radius:13px;background:var(--acc);color:#1c1606;font:inherit;font-weight:800;padding:0 16px}
 select.inp{appearance:auto;-webkit-appearance:menulist}select.inp option{color:#111}
+#fadeBar,#fadeHit{display:none}#fade.adegan{background:linear-gradient(rgba(6,8,15,0) 52%,rgba(6,8,15,.92) 78%);justify-content:flex-end;padding-bottom:58px}#fade.adegan>i{display:none}
+#fade.adegan #fadeBar{display:block;position:relative;width:min(300px,72vw);height:16px;border-radius:8px;background:rgba(255,255,255,.2)}#fadeBar b{position:absolute;left:36%;width:28%;top:0;bottom:0;background:var(--ok);border-radius:8px}#fadeMark{position:absolute;top:-5px;width:4px;height:26px;background:#fff;border-radius:2px;margin-left:-2px}#fade.adegan #fadeHit{display:block;font-size:13px;font-weight:700;opacity:.92}
+#tut{position:fixed;inset:0;z-index:60;display:none}#tutKotak{position:absolute;border:3px solid var(--acc);border-radius:16px;box-shadow:0 0 0 9999px rgba(4,6,12,.74);pointer-events:none}
+#tutBalon{position:absolute;left:14px;right:14px;max-width:440px;margin:0 auto;background:#141926;border:1px solid var(--line);border-radius:16px;padding:14px 16px}#tutJudul{color:var(--acc);font-size:14px}#tutTeks{margin:6px 0 12px;font-size:15px;line-height:1.45;font-weight:600}
+.tutBtn{display:flex;gap:10px;justify-content:flex-end}.tutBtn button{border:0;border-radius:12px;font:inherit;font-weight:800;padding:11px 18px;background:rgba(255,255,255,.1);color:var(--tx)}#tutLanjut{background:var(--acc)!important;color:#1c1606!important}
+.mg{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.mgInfo{font-size:14px;line-height:1.45;margin-bottom:8px}.mgInfo b{color:var(--acc)}
+.mgSabar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin-bottom:8px;overflow:hidden}.mgSabar i{display:block;height:100%;width:100%;background:var(--ok)}
+.mgChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.6}.chip.kini{opacity:1;outline:2px solid var(--acc)}.chip.ok{opacity:1;background:var(--ok);color:#06231a}
+.mgStruk{font-size:13px;line-height:1.5;background:#f4f1e6;color:#1c1606;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.mgGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mgBtn{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);color:var(--tx);font:inherit;font-weight:700;font-size:13px;padding:11px 4px}.mgBtn.pas{background:var(--ok);color:#06231a}.mgBtn.luput{background:var(--bad)}.mgBtn.utama{grid-column:span 2;background:var(--acc);color:#1c1606}
 #toasts{position:fixed;left:0;right:0;bottom:170px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:30}
 .toast{background:rgba(12,15,24,.92);border:1px solid var(--line);border-left:4px solid var(--acc);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;max-width:86vw;animation:tin .25s ease-out}
 #toasts.top{bottom:auto;top:8px}
@@ -106,7 +116,8 @@ select.inp{appearance:auto;-webkit-appearance:menulist}select.inp option{color:#
 .skill{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;font-weight:700;margin:6px 4px}
 #bigmap{width:100%;border-radius:12px;display:block;background:#2a3a2a;margin-bottom:8px}
 </style>
-<div id="fade"><i></i><div id="fadeTx"></div></div>
+<div id="fade"><i></i><div id="fadeTx"></div><div id="fadeBar"><b></b><u id="fadeMark"></u></div><div id="fadeHit"></div></div>
+<div id="tut"><div id="tutKotak"></div><div id="tutBalon"><b id="tutJudul"></b><p id="tutTeks"></p><div class="tutBtn"><button id="tutLewat">Lewati</button><button id="tutLanjut">Lanjut</button></div></div></div>
 <div id="sheetWrap"><div id="sheet">
   <div id="shHead"><button id="shBack">←</button><div><h2 id="shTitle"></h2><p id="shSub"></p></div><button class="x" id="shClose">Tutup</button></div>
   <div id="shBody"></div>
@@ -150,6 +161,9 @@ select.inp{appearance:auto;-webkit-appearance:menulist}select.inp option{color:#
     <div class="small" id="cont2wrap"><a id="cont2"></a></div>
     <input class="inp" id="nama" maxlength="14" placeholder="Nama karakter (boleh dikosongkan)" autocomplete="off">
     <button class="edu" data-edu="sma"><b>Mulai sebagai lulusan SMA</b><span>Umur 18. Pegangan Rp 750.000 hasil kerja serabutan. Badan kuat, bisa masak sedikit. Kerja kantoran butuh skill tinggi.</span></button>
+    <button class="edu" data-edu="pel_smp"><b>Mulai sebagai pelajar SMP</b><span>Umur 13. Sekolah pagi, uang saku dari Ibu. Lulus SMP lanjut SMA.</span></button>
+    <button class="edu" data-edu="pel_sma"><b>Mulai sebagai pelajar SMA</b><span>Umur 16. Sekolah pagi, sore boleh kerja paruh waktu.</span></button>
+    <button class="edu" data-edu="mhs"><b>Mulai sebagai mahasiswa</b><span>Umur 19. Kuliah pagi di Universitas Harapan, bayar UKT, bisa sambil kerja paruh waktu.</span></button>
     <button class="edu" data-edu="s1"><b>Mulai sebagai lulusan kuliah (S1)</b><span>Umur 22. Pegangan cuma Rp 300.000 karena biaya kuliah. Sudah bisa komputer dan komunikasi, lowongan kantor lebih terbuka.</span></button>
     <div id="cloudSt"></div>
   </div>
@@ -194,6 +208,8 @@ const PLACES=[
  {id:'gereja',n:'Gereja Kasih Karunia',ic:'⛪',x:-41,z:-42,w:10,d:10,h:8,c:'#f1ece0',side:'s'},
  {id:'pura',n:'Pura Dharma Shanti',ic:'🛕',x:-29,z:-42,w:9,d:9,h:5,c:'#b5532f',side:'s'},
  {id:'vihara',n:'Vihara & Klenteng Dharma Bhakti',ic:'🏮',x:-17,z:-42,w:10,d:9,h:6,c:'#c0392b',side:'s'},
+ {id:'sekolah',n:'SMP & SMA Negeri Harapan',ic:'🏫',x:-30,z:81,w:24,d:12,h:8,c:'#e8d8a8',side:'n'},
+ {id:'kampus',n:'Universitas Harapan',ic:'🎓',x:30,z:81,w:26,d:12,h:13,c:'#c9d3df',side:'n'},
  {id:'terminal',n:'Terminal & Stasiun',ic:'🚌',x:-85,z:43,w:18,d:12,h:7,c:'#3d6b8c',side:'s'},
  {id:'taman',n:'Taman Kota',ic:'🌳',x:30,z:42,park:true}
 ];
@@ -265,6 +281,7 @@ function newGame(nama,edu){
   sk:edu==='s1'?{komunikasi:2,komputer:3,masak:0,fisik:1,bisnis:1}:{komunikasi:1,komputer:1,masak:1,fisik:2,bisnis:0},
   job:null,gajiTahan:0,bolos:0,worked:false,sholat:[],ibuMakan:0,bantuIbu:false,cool:{},
   usaha:null,motor:false,naik:false,goals:{},everJob:false,everPromo:false,log:[],px:PL.rumah.dx,pz:PL.rumah.dz+1.5,rot:Math.PI};
+ if(edu==='pel_smp'||edu==='pel_sma'||edu==='mhs'){const j={pel_smp:'smp',pel_sma:'sma',mhs:'kuliah'}[edu];G.edu=j==='kuliah'?'sma':'pelajar';G.uang=j==='kuliah'?400000:50000;G.umur={smp:13,sma:16,kuliah:19}[j];G.sek={j,hari:0,nilai:70,bolos:0,masuk:0,mulai:1}}
 }
 /* ---- akun + simpanan di server ---- */
 const AUTH={token:null,user:null};
@@ -513,15 +530,48 @@ const kinSementara=()=>{const s=G.s,T=SH.T,k=Object.keys(T.train),sk=k.reduce((a
 function majuKerja(mins){
  const T=SH.T,f=mins/(SH.total*60);passTime(mins,{energi:1.3+T.berat*.35,bahagia:1.6,bersih:1+T.berat*.3,lapar:.85});
  SH.jam+=mins/60;G.gajiTahan+=SH.L.g/26*f;for(const k in T.train)addSkill(k,T.train[k]*f)}
+/* ---- kerja yang dimainkan: barista meracik pesanan, kasir scan barang dan susun kembalian ---- */
+const KOPI=[['Es kopi susu',['Giling biji','Tarik espresso','Es batu','Tuang susu','Sajikan']],['Americano panas',['Giling biji','Tarik espresso','Air panas','Sajikan']],['Kopi gula aren',['Giling biji','Tarik espresso','Gula aren','Es batu','Tuang susu','Sajikan']],['Cappuccino',['Giling biji','Tarik espresso','Kukus susu','Tuang susu','Sajikan']],['Cokelat panas',['Cokelat','Kukus susu','Tuang susu','Sajikan']],['Es teh lemon',['Seduh teh','Es batu','Lemon','Sajikan']]];
+const ALAT=[['Giling biji','⚙️',-3.1],['Tarik espresso','☕',-2],['Kukus susu','♨️',-1.2],['Tuang susu','🥛',-.4],['Es batu','🧊',.5],['Air panas','💧',1.2],['Gula aren','🍯',1.6],['Cokelat','🍫',-.8],['Seduh teh','🍵',.2],['Lemon','🍋',.9],['Sajikan','🛎️',2.4]];
+const BARANG=[['Mie instan',3500],['Air mineral',4000],['Roti tawar',14500],['Susu kotak',6500],['Kopi sachet',2000],['Sabun mandi',5000],['Telur ½ kg',15000],['Minyak 1 L',19000],['Beras 1 kg',15000],['Cokelat batang',12000],['Tisu',9000],['Teh botol',5500]];
+function tugasBeres(ok,cat){if(!SH)return;if(ok){SH.benar++;SH.log='✅ '+cat}else{SH.salah++;SH.log='❌ '+cat}SH.q=null;SH.mg=null;majuKerja(Math.min(60,sisaShift()));if(shiftGagal())return;if(SH.ev<2&&Math.random()<.24){SH.ev++;kejadian();return}shiftView()}
+const mEl=(tag,cls,tx)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(tx!==undefined)e.textContent=tx;return e};
+function mainKerja(){if(!SH||!G.job)return null;const tr=G.job.track,lv=G.job.lvl;
+ if(tr==='cafe'&&lv<=1)return mainBarista();if(tr==='mini'&&lv===0)return mainKasir();return null}
+function mainBarista(){
+ const S=SH.mg||(SH.mg={jenis:'kopi',ke:0,salah:0,pes:[pick(KOPI),pick(KOPI)],lang:0,t0:performance.now()}),w=mEl('div','mg'),kepala=mEl('div','mgInfo'),chips=mEl('div','mgChips'),sabar=mEl('div','mgSabar'),isi=mEl('i'),grid=mEl('div','mgGrid');sabar.appendChild(isi);
+ const gambar=()=>{const R=S.pes[S.ke];kepala.innerHTML='Pesanan <b>'+(S.ke+1)+'/2</b>: <b>'+R[0]+'</b>. Ketuk alatnya sesuai urutan.'+(S.salah?' · salah '+S.salah+' kali':'');chips.innerHTML='';
+  R[1].forEach((l,i)=>{const c=mEl('span','chip'+(i<S.lang?' ok':i===S.lang?' kini':''),(i+1)+'. '+((G.job.lvl===0||i<=S.lang)?l:'?'));chips.appendChild(c)})};
+ const gagal=cat=>{berhenti=true;tugasBeres(false,cat)};let berhenti=false;
+ for(const A of ALAT){const b=mEl('button','mgBtn',A[1]+' '+A[0]);b.onclick=()=>{if(berhenti)return;const R=S.pes[S.ke];P.x=ZPOS.dalam[0]+A[2];
+   if(R[1][S.lang]===A[0]){S.lang++;b.classList.add('pas');setTimeout(()=>b.classList.remove('pas'),250);
+    if(S.lang>=R[1].length){S.ke++;S.lang=0;S.t0=performance.now();if(S.ke>=2){berhenti=true;tugasBeres(S.salah<=1,S.salah<=1?'Dua pesanan beres. Pelanggan puas.':'Pesanan jadi, tapi kamu '+S.salah+' kali salah langkah.');return}}}
+   else{S.salah++;b.classList.add('luput');setTimeout(()=>b.classList.remove('luput'),300);if(S.salah>=4){gagal('Racikanmu berantakan. Pesanan harus diulang rekan kerja.');return}}
+   gambar()};grid.appendChild(b)}
+ const tik=()=>{if(berhenti||!document.body.contains(w)||!SH||SH.mg!==S)return;const sisa=1-(performance.now()-S.t0)/26000;isi.style.width=Math.max(0,sisa*100)+'%';isi.style.background=sisa<.3?'var(--bad)':'var(--ok)';if(sisa<=0){gagal('Pelanggan kelamaan nunggu dan pergi.');return}requestAnimationFrame(tik)};
+ w.appendChild(kepala);w.appendChild(sabar);w.appendChild(chips);w.appendChild(grid);gambar();requestAnimationFrame(tik);return{el:w,judul:'racik pesanan'}}
+function mainKasir(){
+ let S=SH.mg;if(!S){const n=3+Math.floor(Math.random()*3),brg=[];const pool=BARANG.slice().sort(()=>Math.random()-.5).slice(0,n);for(const b of pool)brg.push({n:b[0],h:b[1],q:Math.random()<.3?2:1,s:false});
+  const total=brg.reduce((a,b)=>a+b.h*b.q,0),bayar=[20000,50000,100000,150000,200000].find(x=>x>=total)||Math.ceil(total/50000)*50000;S=SH.mg={jenis:'kasir',brg,total,bayar:bayar===total?bayar+(total<100000?50000:100000):bayar,kem:0,salah:0}}
+ const w=mEl('div','mg'),kepala=mEl('div','mgInfo'),struk=mEl('div','mgStruk'),grid=mEl('div','mgGrid');let beres=false;
+ const gambar=()=>{const sisa=S.brg.filter(b=>!b.s),sub=S.brg.filter(b=>b.s).reduce((a,b)=>a+b.h*b.q,0);grid.innerHTML='';
+  struk.innerHTML=S.brg.filter(b=>b.s).map(b=>esc(b.n)+(b.q>1?' ×'+b.q:'')+' <b>'+rp(b.h*b.q)+'</b>').join('<br>')+(sub?'<br>Subtotal <b>'+rp(sub)+'</b>':'Belum ada yang di-scan.');
+  if(sisa.length){kepala.innerHTML='Pembeli menaruh <b>'+S.brg.length+' barang</b> di meja kasir. Ketuk tiap barang buat scan.';
+   for(const b of sisa){const e=mEl('button','mgBtn','📦 '+b.n+(b.q>1?' ×'+b.q:''));e.onclick=()=>{b.s=true;P.rot=Math.random()*.6-.3;gambar()};grid.appendChild(e)}}
+  else{kepala.innerHTML='Total <b>'+rp(S.total)+'</b>. Pembeli bayar <b>'+rp(S.bayar)+'</b>.<br>Susun kembaliannya: <b>'+rp(S.kem)+'</b>';
+   for(const d of[50000,20000,10000,5000,2000,1000,500]){const e=mEl('button','mgBtn',rp(d));e.onclick=()=>{S.kem+=d;gambar()};grid.appendChild(e)}
+   const h=mEl('button','mgBtn','↩️ Ulang');h.onclick=()=>{S.kem=0;gambar()};grid.appendChild(h);
+   const k=mEl('button','mgBtn utama','Serahkan kembalian');k.onclick=()=>{if(beres)return;const benar=S.bayar-S.total;if(S.kem===benar){beres=true;tugasBeres(true,'Scan lengkap, kembalian '+rp(benar)+' pas.')}else{S.salah++;if(S.salah>=2){beres=true;tugasBeres(false,'Kembalian salah dua kali. Yang benar '+rp(benar)+'.')}else{kepala.innerHTML+='<br><span style="color:var(--bad)">Pembeli: "Lho, kembaliannya kok '+(S.kem<benar?'kurang':'lebih')+'?" Hitung lagi.</span>';S.kem=0;setTimeout(gambar,1300)}}};grid.appendChild(k)}};
+ w.appendChild(kepala);w.appendChild(struk);w.appendChild(grid);gambar();return{el:w,judul:'layani pembeli'}}
 function shiftGagal(){if(G.s.energi<=0||G.s.sehat<=0){SH=null;closeSheet();checkCrit();checkGoals();save(true);lastHud='';updateHUD();return true}return false}
 function shiftView(){
  if(!SH)return;const rem=sisaShift();if(rem<=0){shiftEnd(false);return}
- if(!SH.q)SH.q=soalBaru();const it=[],c=clock(),w=curSholat();
+ const mg=mainKerja();if(!mg&&!SH.q)SH.q=soalBaru();const it=[],c=clock(),w=curSholat();
  it.push({html:'Jam <b>'+jam(c)+'</b> · sisa shift <b>'+Math.floor(rem/60)+' jam '+(rem%60?Math.round(rem%60)+' menit':'')+'</b> · kinerja sementara <b>'+Math.round(kinSementara())+'</b>/100<br>'+SH.log+bar(SH.jam,SH.total)});
- it.push({sec:'Tugas jam ini'},{html:SH.q.q});
+ if(mg)it.push({sec:'Tugas jam ini: '+mg.judul},{el:mg.el});else{it.push({sec:'Tugas jam ini'},{html:SH.q.q});
  SH.q.ops.forEach(o=>it.push({t:o[0],fn:()=>{if(o[1]){SH.benar++;SH.log='✅ Benar. Kerjaanmu jam ini beres.'}else{SH.salah++;SH.log='❌ Kurang tepat. Yang benar: '+SH.q.benar+'.'}
   SH.q=null;majuKerja(Math.min(60,sisaShift()));if(shiftGagal())return;
-  if(SH.ev<2&&Math.random()<.24){SH.ev++;kejadian();return}shiftView()}}));
+  if(SH.ev<2&&Math.random()<.24){SH.ev++;kejadian();return}shiftView()}}))}
  it.push({sec:'Istirahat dan lainnya'});
  it.push({t:'☕ Coffee break',d:'15 menit · energi +10, bahagia +5'+(SH.brk>=2?' · sudah '+SH.brk+' kali, bisa ditegur':''),fn:()=>{passTime(15);addStat('energi',10);addStat('bahagia',5);SH.brk++;if(SH.brk>2){SH.mod-=8;SH.log='😠 Atasan memergokimu istirahat lagi. Kamu ditegur.'}else SH.log='☕ Segar lagi setelah ngopi.';shiftView()}});
  if(!SH.makan&&c>=11*60&&c<=14.5*60&&!puasaAktif()){const nitip=G.nitipMakan===day(),bisa=nitip||punya()>=15000,bn=G.bon.sri||0,lim=BON.sri.lim(),ok=bisa||(!bonTelat('sri')&&bn+15000<=lim);
@@ -530,7 +580,7 @@ function shiftView(){
  it.push({t:'💬 Ngobrol sama rekan kerja',d:'15 menit · bahagia +6, Komunikasi naik sedikit',fn:()=>{passTime(15);addStat('bahagia',6);addSkill('komunikasi',.03);SH.ngb++;if(SH.ngb>2){SH.mod-=6;SH.log='😠 Kebanyakan ngobrol. Atasan menegur kalian.'}else SH.log='💬 Ngobrol sebentar bikin suasana cair.';shiftView()}});
  it.push({t:'⏩ Kerja terus sampai selesai',d:'Lewati sisa shift tanpa tugas tambahan',fn:()=>{majuKerja(sisaShift());if(shiftGagal())return;shiftEnd(false)}});
  it.push({t:'🚪 Izin pulang cepat',d:'Upah hanya untuk jam yang dikerjakan, kinerja turun',fn:()=>confirmSheet('Izin pulang cepat?','Kamu baru kerja '+SH.jam.toFixed(1).replace('.',',')+' dari '+SH.total+' jam. Kinerja hari ini turun 12.','Ya, pulang sekarang',()=>{SH.mod-=12;shiftEnd(true)},shiftView)});
- openSheet('💼 '+SH.L.t,'Shift sampai jam '+jam(SH.end)+'. Jawab tugas tiap jam, atau istirahat dulu.',it);onDismiss=()=>{if(SH)shiftView()};
+ openSheet('💼 '+SH.L.t,'Shift sampai jam '+jam(SH.end)+'. '+(mg?'Kerjakan tugasnya langsung, atau istirahat dulu.':'Jawab tugas tiap jam, atau istirahat dulu.'),it);onDismiss=()=>{if(SH)shiftView()};
 }
 function kejadian(){const e=pick(EVT);openSheet('Kejadian di tempat kerja',e.q,e.a.map(a=>({t:a[0],fn:()=>{SH.mod+=a[1];if(a[3])for(const k in a[3])addStat(k,a[3][k]);SH.log=(a[1]>=0?'👍 ':'👎 ')+a[2];shiftView()}})));onDismiss=()=>{if(SH)kejadian()}}
 function shiftEnd(cepat){
@@ -887,7 +937,7 @@ const KADO={darto:['sarung baru',{bahagia:6}],sri:['nasi tumpeng mini',{lapar:60
 function migrate7(){
  const d={cuti:12,ikutPuasa:true,batal:0,puasaN:0,chat:[],rekan:50,kampung:null,diKampung:false,oleh:false,olehDiberi:{},thrTh:-1,ultahHari:0,surprise:0,kadoOrtu:0,lomba:0,kadoWarga:{},janji:null,pinjamTeman:[],kmp:{}};
  for(const k in d)if(G[k]===undefined)G[k]=d[k];
- if(!G.umur)G.umur=G.edu==='s1'?22:18;
+ if(!G.umur)G.umur=sarjana()?22:18;
  if(!G.ultah){const x=tgl(day()+12+Math.floor(Math.random()*90));G.ultah={b:x.b,t:x.t}}
  if(!G.sos)G.sos={fol:8+Math.floor(Math.random()*12),posts:[],hari:0,n:0,endorse:0,suka:{}}}
 const teman=min=>WARGA.filter(w=>akrab(w.id)>=(min||15));
@@ -1179,7 +1229,7 @@ function perabotDis(id){const T=G.hun.tipe;if(T==='ortu')return'Perabot ini untu
 /* ---- listrik, air, kuota, gas, galon ---- */
 function kwhHarian(){const T=G.hun.tipe;if(T==='ortu')return 4.2;if(T==='kos')return 0;let k=1.2;for(const p of PERABOT)if(pakai(p.id))k+=p.kwh;if(G.air==='sumur')k+=.6;if(nikah())k+=.5;return k+G.anak.length*.3}
 const m3Air=()=>6+(nikah()?5:0)+G.anak.length*3;
-function daftarTagihan(){const T=G.hun.tipe,L=[];
+function daftarTagihan(){const T=G.hun.tipe,L=[];if(pelajar())return L;
  if(T==='ortu')L.push({id:'listrik',jml:Math.round(kwhHarian()*30*TARIF/1000)*1000},{id:'air',jml:60000});
  else if(T!=='kos'){if(G.air==='pdam')L.push({id:'air',jml:15000+m3Air()*5000});L.push({id:'rt',jml:40000})}
  const tk=G.anak.filter(a=>umurAnak(a)>=4&&umurAnak(a)<=5).length;if(tk)L.push({id:'spp',jml:250000*tk});
@@ -1298,7 +1348,7 @@ function kencanItem(t,d,cost,mins,gain,eff,dis){const p=G.pas;return{t:t+' sama 
 function pPasangan(){const p=G.pas,it=[];
  if(!p){const tm=teman(45),bisa=tm.length||G.sos.fol>=150;
   it.push({html:'Kamu masih sendiri. Kenalan baru biasanya datang dari teman dekat atau dari media sosial.'},
-   {t:'Minta dikenalin',d:tm.length?tm[0].n+' punya kenalan yang katanya cocok sama kamu':'Lewat teman dekat (keakraban 45) atau 150 pengikut di Kabarin',dis:G.pasCool>day()?'Kamu masih butuh waktu sendiri. Coba lagi beberapa hari lagi.':!bisa?'Belum ada yang bisa ngenalin. Perbanyak teman dekat dulu.':null,
+   {t:'Minta dikenalin',d:tm.length?tm[0].n+' punya kenalan yang katanya cocok sama kamu':'Lewat teman dekat (keakraban 45) atau 150 pengikut di Kabarin',dis:G.umur<18?'Ini baru terbuka di umur 18. Fokus sekolah dulu.':G.pasCool>day()?'Kamu masih butuh waktu sendiri. Coba lagi beberapa hari lagi.':!bisa?'Belum ada yang bisa ngenalin. Perbanyak teman dekat dulu.':null,
     fn:()=>openSheet('Mau dikenalin sama siapa?','',[['Perempuan','p',NAMA_P],['Laki-laki','l',NAMA_L]].map(o=>({t:o[0],fn:()=>{G.pas={n:pick(o[2]),jk:o[1],dekat:8,st:'pdkt',last:day(),sejak:day()};note('Kamu dikenalin sama '+G.pas.n+'. Mulai dari chat dan ajak jalan pelan-pelan.','good');save(true);pPasangan()}})),pPasangan)});
   if(G.anak.length)it.push({html:'Anak: '+G.anak.map(a=>a.n+' ('+umurAnak(a)+' tahun)').join(', ')});
   openSheet('Pasangan & keluarga','',it,phone);return}
@@ -1351,7 +1401,7 @@ function keluargaBulanan(m){
   if(!ar.dapat&&Math.random()<1/ar.sisa){ar.dapat=true;G.uang+=1000000;SFX.koin();note('🎉 Namamu keluar di kocokan arisan RT! Dapat Rp 1.000.000 tunai.','good')}
   ar.sisa--;if(ar.sisa<=0){G.arisan=null;note('Putaran arisan RT selesai. Bisa ikut lagi lewat Pak Darto.')}}}
 /* ---- orang tua ---- */
-function ortuBulanan(m){const o=G.ortu,butuh=o.pensiun?600000:300000;
+function ortuBulanan(m){if(pelajar())return;const o=G.ortu,butuh=o.pensiun?600000:300000;
  if(punya()>=o.kirim&&o.kirim>0){tarik(o.kirim);m.push('uang bulanan untuk orang tua '+rp(o.kirim));
   if(o.kirim>=butuh){addStat('bahagia',o.kirim>butuh?9:6);if(o.kirim>butuh)o.sehat=clamp(o.sehat+1.5,0,100)}
   else{o.sehat=clamp(o.sehat-2,0,100);note('Sejak Bapak pensiun, kiriman '+rp(o.kirim)+' kurang untuk kebutuhan orang tua. Idealnya Rp 600.000.','bad')}}
@@ -1494,11 +1544,11 @@ function migrate9(){
 function pProfil(wajib){
  const w=document.createElement('div'),sel=(ops,v)=>{const s=document.createElement('select');s.className='inp';for(const o of ops){const e=document.createElement('option');e.value=o[0];e.textContent=o[1];if(String(o[0])===String(v))e.selected=true;s.appendChild(e)}return s},lab=t=>{const d=document.createElement('div');d.className='sec';d.textContent=t;return d};
  const sA=sel(Object.keys(AGAMA).map(k=>[k,AGAMA[k].n]),G.agama),sB=sel(BULAN.map((b,i)=>[i,b]),G.ultah.b),sT=sel([...Array(31)].map((_,i)=>[i+1,i+1]),G.ultah.t),sU=sel([...Array(34)].map((_,i)=>[i+17,(i+17)+' tahun']),G.umur);
- w.appendChild(lab('Agama'));w.appendChild(sA);w.appendChild(lab('Tanggal lahir'));const r=document.createElement('div');r.style.cssText='display:flex;gap:8px';sT.style.flex='1';sB.style.flex='2';r.appendChild(sT);r.appendChild(sB);w.appendChild(r);w.appendChild(lab('Umur sekarang'));w.appendChild(sU);
- const simpan=()=>{const b=+sB.value,t=Math.min(+sT.value,[31,28,31,30,31,30,31,31,30,31,30,31][b]),ganti=G.agama!==sA.value;G.agama=sA.value;G.ultah={b,t};G.umur=+sU.value;G.profil=true;if(ganti)G.sholat=[];
-  note('Profil disimpan: '+AG().n+', lahir '+t+' '+BULAN[b]+', umur '+G.umur+'. Tempat ibadahmu: '+PL[AG().tempat].n+'.','good');save(true);lastHud='';updateHUD();closeSheet();if(!wajib)phone()};
+ const sJ=sel([['l','Laki-laki'],['p','Perempuan'],['h','Perempuan berhijab']],G.jk==='p'?(G.hijab?'h':'p'):'l');w.appendChild(lab('Jenis kelamin'));w.appendChild(sJ);w.appendChild(lab('Agama'));w.appendChild(sA);w.appendChild(lab('Tanggal lahir'));const r=document.createElement('div');r.style.cssText='display:flex;gap:8px';sT.style.flex='1';sB.style.flex='2';r.appendChild(sT);r.appendChild(sB);w.appendChild(r);w.appendChild(lab('Umur sekarang'));w.appendChild(sU);
+ const simpan=()=>{const b=+sB.value,t=Math.min(+sT.value,[31,28,31,30,31,30,31,31,30,31,30,31][b]),ganti=G.agama!==sA.value;G.agama=sA.value;G.jk=sJ.value==='l'?'l':'p';G.hijab=sJ.value==='h';sosok();G.ultah={b,t};G.umur=+sU.value;G.profil=true;if(ganti)G.sholat=[];
+  note('Profil disimpan: '+(G.jk==='p'?'perempuan':'laki-laki')+', '+AG().n+', lahir '+t+' '+BULAN[b]+', umur '+G.umur+'. Tempat ibadahmu: '+PL[AG().tempat].n+'.','good');save(true);lastHud='';updateHUD();closeSheet();if(!wajib)phone();else if(!G.tut)setTimeout(tutMulai,500)};
  openSheet('Profil '+G.nama,wajib?'Lengkapi dulu supaya ibadah, hari raya, dan ulang tahunmu sesuai. Bisa diubah lagi lewat HP.':'Ibadah, hari raya, dan ulang tahun mengikuti isian ini.',[{el:w},{t:'Simpan',fn:simpan}],wajib?null:phone);
- if(wajib)onDismiss=()=>{if(G&&!G.profil){G.profil=true;save()}}}
+ if(wajib)onDismiss=()=>{if(G&&!G.profil){G.profil=true;save();if(!G.tut)setTimeout(tutMulai,500)}}}
 /* ---- ibadah ---- */
 function sholatItem(jamaah){
  const w=curSholat(),islam=G.agama==='islam';
@@ -1530,7 +1580,7 @@ function paroItems(pid,it){const c=clock();
    it.push({t:'Masuk shift paruh waktu',d:jam(st)+'–'+jam(J.jam[1]*60)+' · dibayar '+rp(J.upah)+' tiap selesai shift',r:'+'+rp(J.upah),plus:1,dis:p.masuk===day()?'Hari ini sudah masuk.':(c<st-30||c>st+60)?'Datang jam '+jam(st-30)+' sampai '+jam(st+60)+'.':G.s.energi<25?'Kamu terlalu capek.':SH?'Kamu lagi di shift lain.':null,
     fn:()=>act({label:J.n+'…',mins:Math.max(60,J.jam[1]*60-Math.max(c,st)),gain:J.upah,o:{energi:1.35,bahagia:1.4,bersih:1.2},sk:J.sk,done:()=>{p.last=day();p.masuk=day();p.n=(p.n||0)+1},msg:'Shift paruh waktu selesai. Upah '+rp(J.upah)+' dibayar tunai.',cls:'good'})},
     {t:'Berhenti dari kerja paruh waktu ini',d:'Sudah '+(p.n||0)+' kali masuk',fn:()=>{G.paro=G.paro.filter(x=>x!==p);note('Kamu berhenti dari '+J.n+'.');save(true);placeMenu(pid)}})}
-  else it.push({sec:'Lowongan paruh waktu'},{t:'Ambil: '+J.n,d:jam(st)+'–'+jam(J.jam[1]*60)+' · datang kapan pun kamu bisa, minimal sekali seminggu · syarat: '+reqTx(J.req),r:rp(J.upah)+'/shift',dis:G.paro.length>=2?'Maksimal dua kerja paruh waktu.':!meets(J.req)?'Syarat belum cukup: '+reqTx(J.req)+'.':G.job&&TRACKS[G.job.track].jam[0]<J.jam[1]&&TRACKS[G.job.track].jam[1]>J.jam[0]?'Jamnya bentrok dengan pekerjaan utamamu.':null,
+  else it.push({sec:'Lowongan paruh waktu'},{t:'Ambil: '+J.n,d:jam(st)+'–'+jam(J.jam[1]*60)+' · datang kapan pun kamu bisa, minimal sekali seminggu · syarat: '+reqTx(J.req),r:rp(J.upah)+'/shift',dis:G.umur<16?'Belum cukup umur. Kerja paruh waktu mulai umur 16.':G.paro.length>=2?'Maksimal dua kerja paruh waktu.':!meets(J.req)?'Syarat belum cukup: '+reqTx(J.req)+'.':G.job&&TRACKS[G.job.track].jam[0]<J.jam[1]&&TRACKS[G.job.track].jam[1]>J.jam[0]?'Jamnya bentrok dengan pekerjaan utamamu.':null,
    fn:()=>{G.paro.push({id:J.id,last:day(),n:0});G.everJob=true;note('Kamu diterima kerja paruh waktu: '+J.n+'. Shift pertama jam '+jam(st)+'.','good');checkGoals();save(true);placeMenu(pid)}})}}
 /* ---- makan: menu di luar, masakan Ibu, masak sendiri dari bahan ---- */
 function menuItems(id,it){const M=MENU[id];if(!M)return;const lg=id==='warteg'&&akrab('sri')>=40;it.push({sec:'Menu lainnya'});
@@ -1584,7 +1634,7 @@ function newDay(){
  if(day()>1&&(day()-1)%30===0)bulanan();
  if(day()===8&&!G.tag.length)terbitTagihan();
  for(const id in G.utangTeman){const u=G.utangTeman[id];if(!u.telat&&day()-u.day>14){u.telat=true;G.rel[id]=clamp(akrab(id)-20,0,100);note(WG[id].n+' kecewa karena utangmu belum dibayar.','bad')}}
- bonHarian();uangHarian();hariBaru7();hariBaru8();hariBaru9();
+ bonHarian();uangHarian();hariBaru7();hariBaru8();hariBaru9();hariBaru10();hariBaru11();
  checkGoals();
 }
 function payout(gajian){if(G.gajiTahan>0){let g=Math.round(G.gajiTahan),m='';G.gajiTahan=0;
@@ -1616,7 +1666,7 @@ function checkCrit(){
 function tp(p){P.x=p.dx;P.z=p.dz+(p.side==='s'?1:-1);G.naik=false}
 
 /* ================= UI helpers ================= */
-const VERSI='9.0';let laporT={};
+const VERSI='9.3';let laporT={};
 function lapor(e,di){try{const m=String((e&&e.message)||e).slice(0,120),st=String((e&&e.stack)||'').split('\n').slice(0,3).join(' ').replace(/https?:\/\/[^\s)]*\//g,'').slice(0,140),k=di+m,now=Date.now();
  if(di!=='loop'){busy=false;$('#fade').classList.remove('on')}
  if(laporT[k]&&now-laporT[k]<15000)return;laporT[k]=now;
@@ -1638,9 +1688,10 @@ function hintTx(){
  if(G.janji&&G.janji.day===day()&&!G.janji.ok&&clock()>=17*60)return 'Kamu janji <b>nongkrong di Cafe Senja</b> sama '+WG[G.janji.id].n+' jam 18:00–21:00.';
  if(G.bawa)return '🧺 Kamu bawa <b>'+G.bawa.n+' unit stok</b> dari pasar. Antar ke ruko sebelum basi.';
  if(G.usaha&&G.usaha.stok&&stokTotal(G.usaha)<=0&&!G.usaha.kirim.length)return 'Stok usahamu <b>kosong</b>. Belanja di pasar atau pesan online dari ruko.';
+ if(G.sek&&G.sek.masuk!==day()&&hariSekolah(day())&&clock()<SEK[G.sek.j].jam*60+60)return'Masuk '+(G.sek.j==='kuliah'?'kuliah':'sekolah')+' jam <b>'+jam(SEK[G.sek.j].jam*60)+'</b> di '+PL[SEK[G.sek.j].tempat].n+'.';
  if(G.diKampung)return'Kamu di <b>kampung halaman</b>. Datangi lingkaran kuning: rumah Nenek, sawah, langgar, balai desa, warung, atau pangkalan buat pulang.';
  {const h8=hint8();if(h8)return h8}
- if(!G.job&&!G.usaha)return 'Kamu masih <b>nganggur</b>. Buka 📱 HP → Lowongan kerja, atau cari kerja harian di pasar.';
+ if(!G.job&&!G.usaha&&!G.sek)return 'Kamu masih <b>nganggur</b>. Buka 📱 HP → Lowongan kerja, atau cari kerja harian di pasar.';
  if(G.job&&!G.worked&&dow()<6){const T=TRACKS[G.job.track];if(clock()<T.jam[0]*60+120)return 'Masuk kerja jam <b>'+jam(T.jam[0]*60)+'</b> di '+PL[T.place].n+'.'}
  if(G.job&&!G.usaha)return 'Kumpulkan modal dan naikkan skill. Suatu hari kamu bisa <b>buka usaha</b> di ruko.';
  return 'Jalani harimu. Cek 📱 HP untuk tujuan hidup.';
@@ -1649,7 +1700,7 @@ let lastHud='';
 function updateHUD(){
  if(!G)return;
  const c=HARI[dow()]+', '+jam(clock()),W=CUACA[G.cuaca.k],key=c+G.cuaca.k+puasaAktif();$('#hpBtn').textContent='📱 HP'+(G.chat.length?' ('+G.chat.length+')':'');
- if(key!==lastHud){lastHud=key;$('#clock').innerHTML=c+' '+W.ic+'<small>'+tglTx()+(puasaAktif()?' · puasa':'')+(G.job?' · '+TRACKS[G.job.track].lv[G.job.lvl].t:' · Pengangguran')+' · '+W.n+'</small>'}
+ if(key!==lastHud){lastHud=key;$('#clock').innerHTML=c+' '+W.ic+'<small>'+tglTx()+(puasaAktif()?' · puasa':'')+(G.job?' · '+TRACKS[G.job.track].lv[G.job.lvl].t:G.sek?' · '+SEK[G.sek.j].p:' · Pengangguran')+' · '+W.n+'</small>'}
  $('#money').textContent=rp(G.uang);$('#rek').textContent=G.rek?'Rekening '+rp(G.bank):'';$('#utang').textContent=G.utang>0?'Utang '+rp(G.utang):'';
  for(const k in stEl){const v=G.s[k];stEl[k].style.width=v+'%';stEl[k].style.background=v<25?'var(--bad)':v<50?'var(--acc)':'var(--ok)'}
  $('#hint').innerHTML=hintTx();
@@ -1684,8 +1735,8 @@ $('#sheetWrap').addEventListener('pointerdown',e=>{if(e.target.id==='sheetWrap')
 function act(a){
  if(busy)return;
  if(a.cost&&!mampu(a.cost)){toast(tunaiSaja()&&punya()>=a.cost?'Di sini cuma terima tunai. Tarik uang dulu di ATM.':'Uangmu nggak cukup ('+rp(a.cost)+').','bad');return}
- busy=true;closeSheet();$('#fadeTx').textContent=a.label;$('#fade').classList.add('on');
- setTimeout(()=>{try{
+ busy=true;closeSheet();$('#fadeTx').textContent=a.label;const ad=adeganMulai(a);$('#fade').classList.add('on');
+ setTimeout(()=>{try{adeganSelesai(a);
   if(a.cost)bayarKonteks(a.cost);
   passTime(a.mins||0,a.o);
   if(a.eff)for(const k in a.eff)addStat(k,a.eff[k]);
@@ -1697,7 +1748,7 @@ function act(a){
   const crit=checkCrit();checkGoals();save(true);lastHud='';updateHUD();
   $('#fade').classList.remove('on');busy=false;
   if(G.diKampung){curPlace=null;curW=null;kampungView()}else if(!crit&&a.reopen!==false&&curPlace)placeMenu(curPlace);else if(!crit&&a.reopen!==false&&curW)wargaMenu(curW);else{curPlace=null;curW=null}
- }catch(e){lapor(e,'kegiatan');updateHUD()}},950);
+ }catch(e){lapor(e,'kegiatan');adeg=null;P.mesh.visible=true;$('#fade').classList.remove('adegan');updateHUD()}},ad?1500:950);
 }
 
 /* ================= menus ================= */
@@ -1726,27 +1777,30 @@ function jobItems(pid,items){
     if(G.job.hari<nx.hari)pd='Butuh '+nx.hari+' hari kerja di posisi ini (baru '+G.job.hari+').';
     else if(G.job.kin<60)pd='Kinerja rata-rata minimal 60 (sekarang '+Math.round(G.job.kin)+').';
     else if(!meets(nx.req))pd='Skill kurang. Syarat: '+reqTx(nx.req)+'.';
+    {const od=ordal(k),ij=IJ[k][G.job.lvl+1];if(pd&&pd.startsWith('Butuh '+nx.hari)&&G.job.hari>=Math.ceil(nx.hari*(od>=50?.6:1)))pd=G.job.kin<60?'Kinerja rata-rata minimal 60 (sekarang '+Math.round(G.job.kin)+').':!meets(nx.req)?'Skill kurang. Syarat: '+reqTx(nx.req)+'.':null;if(!pd&&ijz()<ij)pd='Jabatan ini butuh ijazah '+IJN[ij]+'. Ijazahmu: '+IJN[ijz()]+'.'}
     items.push({t:'Minta naik pangkat: '+nx.t,d:'Syarat: '+reqTx(nx.req),r:jt(nx.g),dis:pd,fn:()=>{G.job.lvl++;G.job.hari=0;G.everPromo=true;addStat('bahagia',25);note('Selamat! Kamu naik jadi '+nx.t+' dengan gaji '+rp(nx.g)+'.','good');checkGoals();save();updateHUD();placeMenu(pid)}})}
    else items.push({html:'Kamu sudah di <b>posisi tertinggi</b> jalur ini.'});
    items.push({t:'Resign',d:'Berhenti kerja. Sisa gaji tetap dibayar.',fn:()=>confirmSheet('Yakin mau resign?','Kamu akan berhenti dari '+L.t+'. Pikirkan dulu sumber penghasilan berikutnya.','Ya, resign',()=>{payout();G.job=null;lepasKerja();G.bolos=0;note('Kamu resign dari '+L.t+'.');save();updateHUD();placeMenu(pid)},()=>placeMenu(pid))});
   }else{
    const L=T.lv[0];let dis=null;
-   const s1ok=T.s1alt&&G.edu==='s1';
-   const req=k==='it'&&G.edu==='s1'?{komputer:5}:L.req;
-   if(G.job)dis='Kamu masih kerja di tempat lain. Resign dulu.';
+   const s1ok=T.s1alt&&sarjana();
+   const req=k==='it'&&sarjana()?{komputer:5}:L.req;
+   if(G.sek&&G.sek.j!=='s2')dis='Kamu masih '+(G.sek.j==='kuliah'?'kuliah reguler':'sekolah')+'. Kerja tetap setelah lulus; sementara ambil kerja paruh waktu.';
+   else if(G.job)dis='Kamu masih kerja di tempat lain. Resign dulu.';
    else if(G.cool[k])dis='Baru saja ditolak. Coba lagi besok.';
    else if(c<8*60||c>17*60)dis='HRD hanya menerima lamaran jam 08:00–17:00.';
    else if(!s1ok&&!meets(req))dis='Syarat belum cukup: '+reqTx(req)+(T.s1alt?' (atau ijazah S1)':'')+'.';
+   if(!dis||dis.startsWith('Syarat belum')){const od=ordal(k),rq={};for(const q in req)rq[q]=Math.max(0,req[q]-(od>=80?2:od>=50?1:0));if(dis&&(s1ok||meets(rq)))dis=null;if(!dis&&ijz()<IJ[k][0])dis='Butuh ijazah '+IJN[IJ[k][0]]+'. Ijazahmu: '+IJN[ijz()]+'.'}
    items.push({sec:'Lowongan'});
-   items.push({t:'Lamar jadi '+L.t,d:'Syarat: '+(s1ok?'Ijazah S1 (terpenuhi)':reqTx(req)+(T.s1alt?' atau ijazah S1':''))+' · '+jam(T.jam[0]*60)+'–'+jam(T.jam[1]*60),r:jt(L.g)+'/bln',dis,fn:()=>lamar(k)});
+   items.push({t:'Lamar jadi '+L.t,d:'Ijazah '+IJN[IJ[k][0]]+(ordal(k)>=50?' · ada orang dalam':'')+' · syarat: '+(s1ok?'Ijazah S1 (terpenuhi)':reqTx(req)+(T.s1alt?' atau ijazah S1':''))+' · '+jam(T.jam[0]*60)+'–'+jam(T.jam[1]*60),r:jt(L.g)+'/bln',dis,fn:()=>lamar(k)});
   }}
 }
 function lamar(k){
  const T=TRACKS[k],L=T.lv[0];
- const ch=clamp(.45+G.sk.komunikasi*.05+(G.s.bersih>60?.1:-.2)+(G.edu==='s1'?.08:0)+(G.s.bahagia>50?.05:0)+(G.rekom[k==='it'?'kantor':k]>=day()?.3:0)+(penampilan()-60)/200,.1,.97);
+ const ch=clamp(.45+G.sk.komunikasi*.05+(G.s.bersih>60?.1:-.2)+(sarjana()?.08:0)+(G.s.bahagia>50?.05:0)+(G.rekom[k==='it'?'kantor':k]>=day()?.3:0)+(ordal(k)>=80?.6:ordal(k)>=50?.35:ordal(k)>=25?.15:0)+(penampilan()-60)/200,.1,.97);
  const ok=Math.random()<ch;
  act({label:'Wawancara kerja…',mins:60,eff:{bahagia:ok?20:-8},sk:{komunikasi:.08},done:()=>{
-  if(ok){G.job={track:k,lvl:0,hari:0,kin:70};G.everJob=true;G.bolos=0;G.worked=true;note('Kamu diterima jadi '+L.t+'! Mulai kerja besok jam '+jam(T.jam[0]*60)+'.','good');masukKerja()}
+  if(ok){G.job={track:k,lvl:0,hari:0,kin:70};G.everJob=true;G.bolos=0;G.worked=true;note('Kamu diterima jadi '+L.t+'! Mulai kerja besok jam '+jam(T.jam[0]*60)+'.','good');masukKerja();if(ordal(k)>=50){G.rekan=clamp(G.rekan-8,0,100);note('Kamu masuk lewat jalur orang dalam ('+PETINGGI[k][0]+'). Rekan kerja agak sinis; buktikan lewat kinerja.')}}
   else{G.cool[k]=1;note(G.s.bersih<=60?'Lamaran ditolak. Penampilanmu kurang rapi, mandi dulu sebelum wawancara.':'Lamaran ditolak. Coba lagi besok, atau latih skill Komunikasi.','bad')}}});
 }
 function confirmSheet(title,sub,yes,fn,no){openSheet(title,sub,[{t:yes,fn},{t:'Batal',fn:no}],no)}
@@ -1816,7 +1870,7 @@ function placeMenu(id){
    {t:'Main bola sama anak komplek',d:'1 jam · bahagia +16',dis:hujan()>0?'Lagi hujan, lapangannya becek.':null,fn:()=>act({label:'Main bola… ⚽',mins:60,o:{energi:2.5,bersih:3.5},sk:{fisik:.15},eff:{bahagia:16}})},
    {t:'Duduk santai',d:'30 menit · bahagia +8',fn:()=>act({label:'Santai di bangku taman…',mins:30,eff:{bahagia:8}})})}
  else if(id==='ruko'){usahaMenu(it);sub=G.usaha?'Usahamu sendiri.':'Tempat usaha disewakan. Modal sudah termasuk peralatan dan stok awal.'}
- ekstra7(id,it);{const s8=ekstra8(id,it);if(s8)sub=s8}{const s9=ekstra9(id,it);if(s9)sub=s9}if(id==='terminal')sub='Bus, kereta, kapal, dan pesawat ke kampung halaman.';
+ ekstra7(id,it);{const s8=ekstra8(id,it);if(s8)sub=s8}{const s9=ekstra9(id,it);if(s9)sub=s9}{const s10=ekstra10(id,it);if(s10)sub=s10}ekstra11(id,it);if(id==='terminal')sub='Bus, kereta, kapal, dan pesawat ke kampung halaman.';
  openSheet(p.ic+' '+(id==='ruko'&&G.usaha?USAHA.find(x=>x.id===G.usaha.id).n+' '+G.nama:p.n),sub,it);
 }
 /* phone */
@@ -1849,6 +1903,9 @@ function phone(){
   {t:'Suara: '+(G.suara?'nyala':'mati'),d:'Hujan, klakson, bedug, tok-tok bakso, mesin motor',fn:()=>{G.suara=!G.suara;if(G.suara)aInit();save();phone()}},
   {t:'Pengaturan grafis',d:'Sekarang: '+({rendah:'Rendah',sedang:'Sedang',tinggi:'Tinggi'})[GFX],fn:pGfx},
   {t:'Riwayat',d:'Kejadian terakhir',fn:pLog},
+  {t:'Panduan awal',d:'Tunjukkan lagi letak tombol-tombolnya',fn:()=>{closeSheet();curPlace=null;tutMulai()}},
+  {t:'Kamera: '+['diam, putar sendiri','ikut pelan','ikut cepat'][G.kam===undefined?1:G.kam],d:'Kalau pusing, pilih diam',fn:()=>{G.kam=((G.kam===undefined?1:G.kam)+1)%3;save();phone()}},
+  {t:'Ketuk tanah untuk jalan: '+(G.ketuk===false?'mati':'nyala'),d:'Karakter jalan sendiri ke titik yang kamu ketuk',fn:()=>{G.ketuk=G.ketuk===false;save();phone()}},
   {t:'Cara main',d:'Panduan singkat',fn:pHelp},
   {t:'Mulai dari awal',d:'Hapus permainan ini',fn:()=>confirmSheet('Mulai dari awal?','Semua progres '+G.nama+' akan dihapus.','Ya, hapus',()=>{try{localStorage.removeItem(saveKey())}catch(e){}CL.dirty=null;CL.rev=0;setMeta(true);api('DELETE','simpan').catch(()=>{});G=null;best=null;alt=null;closeSheet();$('#hud').style.display='none';$('#start').style.display='flex';showCont()},phone)}];
  it.push({t:'Keluar akun',d:'Akun '+AUTH.user+' · '+(CL.ready&&CL.ok?'progres sudah tersimpan online':'belum tersinkron, cek koneksi'),fn:async()=>{save(true);await cloudFlush();logout()}});
@@ -1859,7 +1916,7 @@ function pStatus(){
  const L=G.job?TRACKS[G.job.track].lv[G.job.lvl]:null;let h='';
  for(const k in SKN)h+='<div class="skill">'+SKN[k]+bar(G.sk[k],10)+'<span>'+G.sk[k].toFixed(1).replace('.',',')+'</span></div>';
  let s='';for(const k in STN)s+='<div class="skill">'+STN[k]+bar(G.s[k],100)+'<span>'+Math.round(G.s[k])+'</span></div>';
- openSheet('Status '+G.nama,AG().n+' · umur '+G.umur+' · ulang tahun '+G.ultah.t+' '+BULAN[G.ultah.b]+' · '+(G.edu==='s1'?'Lulusan S1':'Lulusan SMA')+' · hari ke-'+day(),[
+ openSheet('Status '+G.nama,AG().n+' · umur '+G.umur+' · ulang tahun '+G.ultah.t+' '+BULAN[G.ultah.b]+' · '+(G.edu==='s2'?'Lulusan S2':sarjana()?'Lulusan S1':G.sek?SEK[G.sek.j].p:G.edu==='pelajar'?'Pelajar':'Lulusan SMA')+' · hari ke-'+day(),[
   {html:'Pekerjaan: <b>'+(L?L.t+' ('+rp(L.g)+'/bln)':'belum ada')+'</b><br>Usaha: <b>'+(G.usaha?USAHA.find(x=>x.id===G.usaha.id).n:'belum ada')+'</b><br>Kendaraan: <b>'+(G.motor?'Motor matic'+(G.kredit?' (kredit)':''):'jalan kaki')+'</b><br>Kekayaan bersih: <b>'+rp(harta())+'</b><br>Gaji tertahan: <b>'+rp(G.gajiTahan)+'</b>'+status8()},
   {sec:'Kondisi'},{html:s},{sec:'Skill (maks. 10)'},{html:h}],phone);
 }
@@ -1888,8 +1945,14 @@ function pHelp(){openSheet('Cara main','',[
  {html:'<b>Di dalam tempat kerja:</b> selama shift dan selama jaga toko, kamu ada di dalam ruangannya, lengkap dengan rekan kerja dan pembeli.'},
  {html:'<b>Chat:</b> selain tombol balasan cepat, kamu bisa mengetik balasan sendiri. Game membaca maksudnya (mau atau nggak) dan nadanya (hangat atau kasar).'},
  {html:'<b>HP:</b> balas chat dari Ibu, teman, dan grup kantor. Posting di Kabarin buat nambah pengikut; di 300 pengikut tawaran endorse mulai datang.'},
+ {html:'<b>Kontrol gampang:</b> ketuk tanah, karaktermu jalan sendiri ke situ. Dari peta, pilih tempat lalu "Jalan kaki ke sana" buat langsung sampai. Kalau pusing, ubah Kamera jadi "diam" di HP.'},
+ {html:'<b>Kegiatan:</b> di dalam ruangan, tidur, makan, masak, nonton TV, dan ibadah kelihatan dilakukan. Ketuk layar saat garis putih di kotak hijau supaya hasilnya 15% lebih bagus.'},
+ {html:'<b>Sekolah:</b> kalau mulai sebagai pelajar atau mahasiswa, masuk kelas tiap pagi sampai lulus. Pelajar SMA dan mahasiswa boleh kerja paruh waktu.'},
  {html:'<b>Masuk tempat:</b> dekati lingkaran kuning di depan bangunan, lalu tekan tombol kuning.'},
  {html:'<b>Lalu lintas:</b> jangan berdiri di tengah jalan. Kendaraan yang kehalang bakal mengklakson terus sampai kamu minggir. Nyebrang di zebra cross saat lampu penyeberangan hijau. Nyebrang dadakan di depan kendaraan bisa bikin kamu ketabrak dan masuk klinik. Naik motor nerobos lampu merah bisa kena tilang Rp 250.000.'},
+ {html:'<b>Ijazah:</b> tiap jabatan punya syarat ijazah. SMP cukup buat pelayan, kurir, dan dapur; SMA buat kasir, barista, satpam, dan staf admin; S1 buat staf senior, manajer, dan instruktur; S2 buat jabatan puncak. S2 bisa diambil kelas malam di kampus.'},
+ {html:'<b>Orang dalam:</b> di tiap tempat kerja ada petingginya. Sapa, ngobrol, dan traktir makan siang supaya dekat. Makin dekat, makin gampang diterima dan naik pangkat, tapi ijazah tetap wajib dan rekan kerja bisa sinis.'},
+ {html:'<b>Kerja yang dimainkan:</b> Pelayan Cafe dan Barista meracik pesanan dengan mengetuk alat sesuai urutan sebelum pelanggan habis sabar. Kasir Minimarket men-scan barang satu-satu lalu menyusun uang kembalian. Profesi lain masih pakai tugas pilihan.'},
  {html:'<b>Kerja:</b> shift berjalan per jam. Jawab tugasnya dengan benar supaya kinerja naik. Boleh coffee break, makan siang, sholat, dan ngobrol, tapi kebanyakan istirahat bikin ditegur. Kurir dan ojol nyetir sendiri ke alamat bertanda cahaya biru.'},
  {html:'<b>Bank:</b> buka rekening di Gedung Perkantoran. Gaji masuk rekening, bisa bayar pakai QRIS (kecuali di pasar dan gerobak bakso yang cuma terima tunai), tarik dan setor di ATM minimarket. Bawa tunai banyak ke pasar berisiko dicopet.'},
  {html:'<b>Tempat tinggal:</b> di <b>Griya Harapan</b> kamu bisa ngekos, kontrak rumah, atau ambil KPR. Di kontrakan dan rumah sendiri kamu bisa isi perabot (beli lewat Belanja online), masak sendiri, dan tinggal bareng keluarga.'},
@@ -1916,7 +1979,7 @@ function pHelp(){openSheet('Cara main','',[
 function pMap(){
  const cv=document.createElement('canvas');cv.id='bigmap';cv.width=600;cv.height=600;drawMap(cv,true);
  const it=[{el:cv}];
- PLACES.forEach(p=>{const d=Math.round(Math.hypot(p.dx-P.x,p.dz-P.z));it.push({t:p.ic+' '+p.n,d:d+' meter dari sini',r:waypoint===p.id?'📍':'',fn:()=>{setWay(p.id);closeSheet()}})});
+ PLACES.forEach(p=>{const d=Math.round(Math.hypot(p.dx-P.x,p.dz-P.z));it.push({t:p.ic+' '+p.n,d:d+' meter dari sini',r:waypoint===p.id?'📍':'',fn:()=>pTuju(p)})});
  openSheet('Peta kota','Ketuk tempat untuk dijadikan tujuan.',it,phone);
 }
 function setWay(id){waypoint=id;beacon.visible=true;beacon.position.set(PL[id].dx,20,PL[id].dz);toast('Tujuan: '+PL[id].n+'. Ikuti tiang cahaya kuning.')}
@@ -2018,7 +2081,7 @@ function signBoard(text,w,bg,fg){
  return new THREE.Mesh(new THREE.PlaneGeometry(w,w*96/512),new THREE.MeshBasicMaterial({map:t}))}
 const ringGeo=new THREE.RingGeometry(1.5,2.1,28),rings=[];
 const roofTex=noiseTex(64,'#b0573c',26,[6,3],(x,s)=>{x.fillStyle='rgba(0,0,0,.22)';for(let i=0;i<s;i+=8)x.fillRect(0,i,s,2)});
-const SIGNC={gereja:'#5a4630',pura:'#5a2a16',vihara:'#7a1c14',griya:'#6b4f2a',barber:'#8e1f1c',terminal:'#17425e',rumah:'#7a5a2e',masjid:'#1f7a5a',klinik:'#c23b3b',warnet:'#3d2fb0',kursus:'#a66a08',dealer:'#a3202f',gudang:'#3f4a5c',pasar:'#8a4513',warteg:'#157a73',mini:'#0f56a8',cafe:'#3e2a1c',resto:'#6e1414',kantor:'#22384f',ruko:'#55504a'};
+const SIGNC={sekolah:'#7a5a12',kampus:'#22384f',gereja:'#5a4630',pura:'#5a2a16',vihara:'#7a1c14',griya:'#6b4f2a',barber:'#8e1f1c',terminal:'#17425e',rumah:'#7a5a2e',masjid:'#1f7a5a',klinik:'#c23b3b',warnet:'#3d2fb0',kursus:'#a66a08',dealer:'#a3202f',gudang:'#3f4a5c',pasar:'#8a4513',warteg:'#157a73',mini:'#0f56a8',cafe:'#3e2a1c',resto:'#6e1414',kantor:'#22384f',ruko:'#55504a'};
 let rukoSign=null;
 function placeSign(p,text,bg){const fz=p.side==='s'?p.z+p.d/2:p.z-p.d/2,sg=p.side==='s'?1:-1;
  const s=signBoard(text,Math.min(p.w-2,7.5),bg);s.position.set(p.x,Math.min(p.h-.8,5.3),fz+sg*.12);if(sg<0)s.rotation.y=Math.PI;scene.add(s);return s}
@@ -2064,7 +2127,7 @@ for(const p of PLACES){
 }
 /* --- decorative houses (instanced, textured walls tinted per house) --- */
 {const rects=[];const xs=[[-92,-71],[-49,-11],[11,49],[71,92]];
- for(const x of xs){rects.push([x[0],x[1],-92,-71]);rects.push([x[0],x[1],71,92])}
+ for(const x of xs){rects.push([x[0],x[1],-92,-71]);if(x[0]!==-49&&x[0]!==11)rects.push([x[0],x[1],71,92])}
  rects.push([-92,-71,-49,-33],[38,49,-49,-33]);
  const hs=[[-47,44],[-13,44]];
  for(const r of rects)for(let x=r[0]+4;x<=r[1]-4+.1;x+=11)for(let z=r[2]+4;z<=r[3]-4+.1;z+=12)hs.push([x,z]);
@@ -2339,7 +2402,7 @@ function joyRest(){if(!TOUCH||inp.joyId!==null)return;joy.style.display='block';
 addEventListener('resize',joyRest);
 const menuBuka=()=>$('#sheetWrap').style.display==='flex';
 const setZoom=z=>{inp.zoom=clamp(z,.55,1.9)};
-cvs.addEventListener('pointerdown',e=>{if(!G||busy)return;
+cvs.addEventListener('pointerdown',e=>{if(!G||busy)return;inp.tap={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};
  if(e.pointerType!=='mouse'&&e.clientX<innerWidth*.45&&inp.joyId===null){inp.joyId=e.pointerId;inp.jo=[e.clientX,e.clientY];joy.style.display='block';joy.style.opacity='1';joy.style.left=(e.clientX-60)+'px';joy.style.top=(e.clientY-60)+'px';knob.style.transform='';$('#tip').style.display='none'}
  else{inp.pts[e.pointerId]=[e.clientX,e.clientY];const ids=Object.keys(inp.pts);inp.camId=1;if(ids.length===2){const a=inp.pts[ids[0]],b=inp.pts[ids[1]];inp.pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}else inp.pinch=0}
  try{cvs.setPointerCapture(e.pointerId)}catch(_){}});
@@ -2349,7 +2412,7 @@ cvs.addEventListener('pointermove',e=>{
  if(ids.length>=2&&inp.pinch){p[0]=e.clientX;p[1]=e.clientY;const a=inp.pts[ids[0]],b=inp.pts[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>10){setZoom(inp.zoom*inp.pinch/d);inp.pinch=d}}
  else{inp.cy-=(e.clientX-p[0])*.006;inp.cp=clamp(inp.cp+(e.clientY-p[1])*.004,.1,1.15);p[0]=e.clientX;p[1]=e.clientY}
  inp.dragT=1.2});
-const pup=e=>{if(e.pointerId===inp.joyId){inp.joyId=null;inp.jx=inp.jy=0;joyRest()}delete inp.pts[e.pointerId];inp.pinch=0;if(!Object.keys(inp.pts).length)inp.camId=null};
+const pup=e=>{const t0=inp.tap;if(t0&&t0.id===e.pointerId){inp.tap=null;if(e.type==='pointerup'&&Math.hypot(e.clientX-t0.x,e.clientY-t0.y)<9&&performance.now()-t0.t<320)ketukJalan(e.clientX,e.clientY)}if(e.pointerId===inp.joyId){inp.joyId=null;inp.jx=inp.jy=0;joyRest()}delete inp.pts[e.pointerId];inp.pinch=0;if(!Object.keys(inp.pts).length)inp.camId=null};
 cvs.addEventListener('pointerup',pup);cvs.addEventListener('pointercancel',pup);
 cvs.addEventListener('wheel',e=>{e.preventDefault();setZoom(inp.zoom*(e.deltaY>0?1.1:.9))},{passive:false});
 let near=null;
@@ -2369,6 +2432,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
  addEventListener('click',e=>{if(Date.now()-gh<350&&e.target!==ab){e.stopPropagation();e.preventDefault()}},true)}
 addEventListener('pointerdown',()=>{if(G)aInit()},{passive:true});
 $('#hpBtn').onclick=()=>{if(G&&!busy)phone()};
+$('#fade').addEventListener('pointerdown',adeganKetuk);$('#tutLanjut').onclick=()=>{tutI++;tutTampil()};$('#tutLewat').onclick=()=>{tutI=TUT.length;tutTampil()};
 $('#mini').onclick=()=>{if(G&&!busy)pMap()};
 $('#motorBtn').onclick=toggleMotor;
 $('#zoomBtn').onclick=()=>{setZoom(inp.zoom<.8?1:inp.zoom<1.2?1.5:.65)};
@@ -2549,7 +2613,7 @@ function buatKampung(){
  g.position.set(cx,0,cz);scene.add(g);
  return{g,spots,x0:cx-58,x1:cx+58,z0:cz-44,z1:cz+44,spawn:[cx+46,cz,-Math.PI/2]}}
 let zTag=null,zGapura=null;
-const RTAMU={rumah:'rumah',masjid:'masjid',gereja:'gereja',pura:'pura',vihara:'vihara',klinik:'klinik',warnet:'warnet',kursus:'kelas',dealer:'dealer',gudang:'gudang',pasar:'pasar',warteg:'warteg',mini:'mini',cafe:'cafe',resto:'makan',kantor:'bank',ruko:'warung',terminal:'tunggu',barber:'barber'};
+const RTAMU={sekolah:'kelas',kampus:'kelas',rumah:'rumah',masjid:'masjid',gereja:'gereja',pura:'pura',vihara:'vihara',klinik:'klinik',warnet:'warnet',kursus:'kelas',dealer:'dealer',gudang:'gudang',pasar:'pasar',warteg:'warteg',mini:'mini',cafe:'cafe',resto:'makan',kantor:'bank',ruko:'warung',terminal:'tunggu',barber:'barber'};
 function zonaMau(){if(!G)return null;if(G.diKampung)return'kampung';if(SH&&G.job)return'r:'+ruangKerja()+':k';if(JU)return'r:'+({cafe:'cafe',resto:'resto'}[JU.u.id]||'warung')+':k';
  if(curPlace&&(menuBuka()||busy)){const r=curPlace==='griya'?(G.hun.tipe==='ortu'?'bank':'hunian'):RTAMU[curPlace];if(r)return'r:'+r+':t'}return null}
 function zonaLepas(){if(!ZN)return;ZN.g.visible=false;zLamp.intensity=0;if(zTag){P.mesh.remove(zTag);zTag.material.map.dispose();zTag.material.dispose();zTag=null}
@@ -2571,6 +2635,99 @@ function zonaSync(){const mau=zonaMau();if((ZN?ZN.key:null)===mau)return;
 /* hal yang cuma masuk akal di kota */
 {const kota=(f,pesan)=>function(){if(ZN){toast(pesan,'bad');return}return f.apply(this,arguments)};
  pMap=kota(pMap,'Peta kota cuma bisa dibuka waktu kamu di Kota Harapan.');pTransport=kota(pTransport,'Ojek dan angkot cuma ada di Kota Harapan.');ojolOrder=kota(ojolOrder,'Narik ojol cuma bisa di Kota Harapan.')}
+/* ================= versi 9.1: gender, kontrol mudah, adegan kegiatan, panduan awal, sekolah dan kampus ================= */
+function sosok(){if(!G)return;const st=G.jk==='p'?(G.hijab?'hijab':'wanita'):'pria';if(P.gaya===st)return;const lama=P.mesh;scene.remove(lama);
+ P.mesh=human({style:st,hijab:0x2a6f97,long:st!=='pria',shirt:st==='pria'?0xf2f2f2:0xf6c9d8,pants:0x2c3e66,skin:0xd9a273,shoe:0x2b2b2b});scene.add(P.mesh);P.mesh.add(motor);addUmb(P.mesh,0);P.gaya=st}
+/* ---- ketuk tanah untuk jalan ke situ ---- */
+const RC=new THREE.Raycaster(),V2=new THREE.Vector2(),GP=new THREE.Plane(new THREE.Vector3(0,1,0),0),HIT=new THREE.Vector3();
+const tujuRing=new THREE.Mesh(new THREE.RingGeometry(.5,.8,20),new THREE.MeshBasicMaterial({color:0x4aa3ff,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));tujuRing.rotation.x=-Math.PI/2;tujuRing.visible=false;scene.add(tujuRing);
+function ketukJalan(x,y){if(!G||busy||menuBuka()||(ZN&&ZN.dalam)||G.ketuk===false)return;V2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);RC.setFromCamera(V2,camera);
+ if(RC.ray.intersectPlane(GP,HIT)&&Math.hypot(HIT.x-P.x,HIT.z-P.z)<80){P.tuju={x:HIT.x,z:HIT.z,t:0,d:1e9};tujuRing.position.set(HIT.x,.16,HIT.z)}}
+function arahTuju(dt){const T=P.tuju;if(!T)return null;const dx=T.x-P.x,dz=T.z-P.z,d=Math.hypot(dx,dz);T.t+=dt;if(T.t>.8){if(T.d-d<.6){P.tuju=null;return null}T.t=0;T.d=d}
+ if(d<.9){P.tuju=null;return null}const fx=Math.sin(inp.cy),fz=Math.cos(inp.cy),k=d>16?1:.7;return[(dx*-fz+dz*fx)/d*k,(dx*fx+dz*fz)/d*k]}
+function pTuju(p){const d=Math.hypot(p.dx-P.x,p.dz-P.z),m=Math.max(2,Math.round(d/6.5*1.5));
+ openSheet(p.ic+' '+p.n,Math.round(d)+' meter dari sini',[
+  {t:'Jalan kaki ke sana (otomatis)',d:'Sekitar '+m+' menit, langsung sampai di depan pintunya',r:'Gratis',dis:MI?'Selesaikan dulu tugas antarmu.':G.bawa?null:null,fn:()=>act({label:'Jalan kaki ke '+p.n+'… 🚶',mins:m,o:{energi:1.2},done:()=>{kehujanan(m);tp(p);inp.cy=P.rot=p.side==='s'?Math.PI:0},reopen:false})},
+  {t:'Tandai di peta, jalan sendiri',d:'Ikuti tiang cahaya kuning',fn:()=>{setWay(p.id);closeSheet()}},
+  {t:'Naik ojek atau angkot',d:'Bayar, lebih cepat',fn:pTransport}],pMap)}
+/* ---- adegan: kegiatan di dalam ruangan kelihatan dilakukan, plus ketuk tepat waktu ---- */
+const SPOT={rumah:{baring:[-4.5,-4.75,Math.PI/2],duduk:[-4.5,-3.95,0],makan:[3.6,-1.5,Math.PI],kerja:[2,-4.5,Math.PI]},hunian:{baring:[-5,-3.4,0],kerja:[2.5,-4.2,Math.PI],duduk:[2.5,-4.1,Math.PI]},warteg:{makan:[1.6,-1.85,Math.PI]},makan:{makan:[0,-1.75,Math.PI]},cafe:{makan:[.9,-2.1,Math.PI]},barber:{duduk:[0,-3.65,Math.PI]},klinik:{baring:[4.3,-4.2,0],duduk:[-3,3,Math.PI]},kelas:{duduk:[6.9,-.6,Math.PI]},warnet:{duduk:[-1.2,-3.4,Math.PI]},tunggu:{duduk:[0,-.5,Math.PI]}};
+function jenisAksi(l){l=l.toLowerCase();if(/tidur|rebahan/.test(l))return'baring';if(/mandi/.test(l))return'hilang';if(/sholat|doa|ibadah|misa|puja|sembahyang|ngaji|tarawih|sandhya|meditasi|tenang|berbagi|sungkem/.test(l))return'doa';if(/makan|minum|ngopi|sahur|sarapan|nongkrong|kencan|jajan/.test(l))return'makan';if(/masak|cuci|kerja|bantu|belanja|beli|tukar|shift|paruh|freelance|bongkar|lomba|mengurus|buka|akad|setor/.test(l))return'kerja';if(/nonton|santai|duduk|ngobrol|main|belajar|kelas|kursus|nunggu|check|diperiksa|potong|dipijat|konsul|kuliah|periksa/.test(l))return'duduk';return'kerja'}
+let adeg=null;
+function adeganMulai(a){if(!(ZN&&ZN.dalam&&curPlace)||!a.mins||a.mins<5)return false;const j=jenisAksi(a.label),r=ZN.key.split(':')[1],sp=SPOT[r]&&SPOT[r][j];
+ adeg={j,t0:performance.now(),back:[P.x,P.z,P.rot],pas:null};if(sp){P.x=ZPOS.dalam[0]+sp[0];P.z=ZPOS.dalam[1]+sp[1];P.rot=sp[2]}if(j==='hilang')P.mesh.visible=false;
+ const f=$('#fade');f.classList.add('adegan');$('#fadeHit').textContent='Ketuk saat garis di tengah kotak hijau';return true}
+function adeganKetuk(){if(!adeg||adeg.pas!==null)return;const u=((performance.now()-adeg.t0)/700)%2,pos=u<1?u:2-u;adeg.pas=Math.abs(pos-.5)<.14;$('#fadeHit').textContent=adeg.pas?'👌 Pas! Hasilnya lebih bagus.':'Meleset sedikit. Nggak apa-apa.'}
+function adeganSelesai(a){if(!adeg)return;if(adeg.pas&&a.eff){a.eff=Object.assign({},a.eff);for(const k in a.eff)if(a.eff[k]>0)a.eff[k]=Math.round(a.eff[k]*1.15)}P.x=adeg.back[0];P.z=adeg.back[1];P.rot=adeg.back[2];P.mesh.visible=true;adeg=null;$('#fade').classList.remove('adegan')}
+function aksiPose(){const j=adeg?adeg.j:(ZN&&ZN.dalam&&(SH||JU)&&menuBuka()?'kerja':null);if(!j)return;const u=P.mesh.userData,t=performance.now()/1000;
+ if(adeg){const v=((performance.now()-adeg.t0)/700)%2;$('#fadeMark').style.left=((v<1?v:2-v)*100)+'%'}
+ if(j==='baring'){u.inn.rotation.x=-Math.PI/2;u.inn.position.y=.62;u.inn.position.z=.9}
+ else{u.inn.position.z=0;
+  if(j==='duduk'||j==='makan'){u.lL.rotation.x=u.lR.rotation.x=-1.45;u.kL.rotation.x=u.kR.rotation.x=1.45;u.inn.position.y=-.36;if(j==='makan'){u.aR.rotation.x=-1.25-.25*Math.sin(t*5);u.eR.rotation.x=-1.5}}
+  else if(j==='doa'){u.inn.rotation.x=.25+.22*Math.sin(t*1.6);u.aL.rotation.x=u.aR.rotation.x=-.9;u.eL.rotation.x=u.eR.rotation.x=-1.2}
+  else if(j==='kerja'){u.aL.rotation.x=-.95+.3*Math.sin(t*7);u.aR.rotation.x=-.95+.3*Math.sin(t*7+2);u.eL.rotation.x=u.eR.rotation.x=-.7}}}
+/* ---- panduan awal: menunjuk letak tombol ---- */
+const TUT=[['area',[0,.55,.46,.45],'Jalan','Geser jari di area kiri bawah ini buat jalan. Dorong penuh buat lari. Di laptop pakai tombol W A S D.'],
+ ['area',[.46,.3,.54,.5],'Lihat sekeliling','Geser di sisi kanan buat putar kamera, cubit buat zoom. Ketuk tanah sekali, karaktermu jalan sendiri ke titik itu.'],
+ ['area',[.42,.78,.56,.1],'Tombol kuning','Kalau kamu dekat pintu (lingkaran kuning) atau dekat orang, tombol kuning muncul di sini. Tekan buat masuk atau menyapa.'],
+ ['#hpBtn',null,'HP','Semua menu ada di HP: lowongan kerja, peta, chat, bank, profil, dan pengaturan.'],
+ ['#mini',null,'Peta kecil','Tekan buat buka peta kota. Pilih tempat, lalu "Jalan kaki ke sana" kalau males jalan sendiri.'],
+ ['#stats',null,'Kebutuhan','Jaga lima hal ini: kenyang, energi, bersih, bahagia, sehat. Kalau merah, segera diurus.'],
+ ['#hint',null,'Petunjuk','Kotak ini selalu kasih tahu apa yang sebaiknya kamu lakukan sekarang.']];
+let tutI=-1;
+function tutMulai(){if(!G||menuBuka()||busy)return;tutI=0;tutTampil()}
+function tutTampil(){const w=$('#tut');if(tutI<0||tutI>=TUT.length){w.style.display='none';tutI=-1;if(G&&!G.tut){G.tut=true;save()}return}
+ const T=TUT[tutI],W=innerWidth,H=innerHeight;let r;if(T[0]==='area')r={left:T[1][0]*W,top:T[1][1]*H,width:T[1][2]*W,height:T[1][3]*H};else{const e=$(T[0]).getBoundingClientRect();r={left:e.left-6,top:e.top-6,width:e.width+12,height:e.height+12}}
+ const k=$('#tutKotak'),b=$('#tutBalon');w.style.display='block';k.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+ $('#tutJudul').textContent=(tutI+1)+'/'+TUT.length+' · '+T[2];$('#tutTeks').textContent=T[3];$('#tutLanjut').textContent=tutI===TUT.length-1?'Selesai':'Lanjut';
+ const bawah=r.top+r.height/2<H*.5;b.style.top=bawah?Math.min(H-190,r.top+r.height+14)+'px':'';b.style.bottom=bawah?'':Math.min(H-170,H-r.top+14)+'px'}
+/* ---- sekolah dan kampus ---- */
+const SEK={smp:{n:'SMP',p:'Pelajar SMP',tempat:'sekolah',butuh:60,saku:15000,jam:7,pulang:13,hari:6,lanjut:'sma'},sma:{n:'SMA',p:'Pelajar SMA',tempat:'sekolah',butuh:90,saku:20000,jam:7,pulang:13.5,hari:6},kuliah:{n:'kuliah S1',p:'Mahasiswa',tempat:'kampus',butuh:120,saku:0,jam:8,pulang:12.5,hari:5}};
+const hariSekolah=d=>{const S=SEK[G.sek.j],w=(ep(d)+3)%7;return w<S.hari&&!libur(d)};
+function lulus(){const s=G.sek,S=SEK[s.j];addStat('bahagia',35);
+ if(s.j==='s2'){G.sek=null;G.edu='s2';addSkill('bisnis',1);addSkill('komunikasi',.5);note('🎓 Kamu lulus S2 (Magister). Jabatan puncak di kantor, IT, dan lembaga kursus sekarang terbuka.','good');return}
+ if(s.j==='smp'){G.sek={j:'sma',hari:0,nilai:s.nilai,bolos:0,masuk:day(),mulai:day()};note('🎓 Kamu lulus SMP dengan nilai rata-rata '+Math.round(s.nilai)+'. Sekarang lanjut SMA di gedung yang sama.','good')}
+ else if(s.j==='sma'){G.sek=null;G.edu='sma';note('🎓 Kamu lulus SMA dengan nilai rata-rata '+Math.round(s.nilai)+'. Sekarang bisa melamar kerja tetap, atau daftar kuliah di Universitas Harapan.','good')}
+ else{G.sek=null;G.edu='s1';addSkill('komputer',1);addSkill('komunikasi',1);note('🎓 Wisuda! Kamu resmi sarjana (S1). Lowongan kantor sekarang lebih terbuka.','good')}}
+function sekolahMenu(id,it){const s=G.sek,c=clock();
+ if(s&&SEK[s.j].tempat===id){const S=SEK[s.j],st=S.jam*60;
+  it.push({html:'<b>'+S.p+'</b> · sudah masuk <b>'+s.hari+'</b> dari '+S.butuh+' hari'+bar(s.hari,S.butuh)+'Nilai rata-rata <b>'+Math.round(s.nilai)+'</b> · bolos '+s.bolos+' kali'+(s.j==='kuliah'?'<br>UKT Rp 500.000 ditagih tiap 30 hari.':'<br>Uang saku '+rp(S.saku)+' dari Ibu tiap kamu masuk.')},
+   {t:s.j==='kuliah'?'Masuk kuliah':'Masuk kelas',d:jam(st)+'–'+jam(S.pulang*60)+' · '+(S.hari===6?'Senin–Sabtu':'Senin–Jumat'),dis:s.masuk===day()?'Hari ini sudah masuk.':!hariSekolah(day())?'Hari ini libur.':(c<st-45||c>st+60)?'Gerbang buka jam '+jam(st-45)+' sampai '+jam(st+60)+'.':null,
+    fn:()=>act({label:(s.j==='kuliah'?'Kuliah':'Belajar di kelas')+'…',mins:Math.max(120,S.pulang*60-c),gain:S.saku,o:{energi:1.1,bahagia:1.3},sk:{komunikasi:s.j==='kuliah'?.07:.04,komputer:s.j==='kuliah'?.09:.04},done:()=>{s.hari++;s.masuk=day();s.nilai=clamp(s.nilai+(c>st?-.6:G.s.energi>35?.5:-.2),30,100);if(s.hari>=S.butuh)lulus()},msg:'Pelajaran hari ini selesai.'+(c>st?' Kamu telat, nilai sikap turun.':'')})},
+   {t:'Belajar di perpustakaan',d:'1,5 jam · nilai naik',dis:(c<7*60||c>17*60)?'Perpustakaan buka 07:00–17:00.':null,fn:()=>act({label:'Belajar di perpustakaan…',mins:90,o:{energi:1.1},sk:{komputer:.05},done:()=>{s.nilai=clamp(s.nilai+.8,30,100)}})},
+   {t:s.j==='kuliah'?'Ikut organisasi kampus':'Ikut ekskul',d:'1,5 jam sore · Komunikasi dan teman',dis:(c<13*60||c>17.5*60)?'Kegiatan jam 13:00–17:30.':null,fn:()=>act({label:'Kegiatan bareng teman…',mins:90,eff:{bahagia:14},sk:{komunikasi:.08,fisik:.05}})},
+   eat('Makan di kantin','Kenyang +40, murah',8000,40,{bahagia:2}))}
+ else if(id==='kampus'){it.push({html:'Universitas Harapan. Kuliah reguler pagi, 120 hari masuk sampai wisuda. UKT Rp 500.000 tiap 30 hari. Sambil kuliah kamu bisa kerja paruh waktu.'},
+   {t:'Daftar kuliah reguler (S1)',d:'Untuk lulusan SMA',r:rp(1000000),dis:s?'Selesaikan dulu sekolahmu.':sarjana()?'Kamu sudah sarjana.':G.edu!=='sma'?'Butuh ijazah SMA.':G.job?'Kuliah reguler bentrok dengan kerja tetap. Ada kuliah malam di LKP Tunas Karya.':null,fn:()=>act({label:'Daftar ulang mahasiswa baru…',mins:90,cost:1000000,eff:{bahagia:18},done:()=>{G.sek={j:'kuliah',hari:0,nilai:72,bolos:0,masuk:day(),mulai:day()}},msg:'Kamu resmi jadi mahasiswa Universitas Harapan. Kuliah mulai besok jam 08:00.',cls:'good'})})}
+ else it.push({html:'SMP dan SMA Negeri Harapan. Jam pelajaran 07:00 sampai siang, Senin–Sabtu.'})}
+function hariBaru10(){const s=G.sek;if(!s)return;const k=day()-1;
+ if(hariSekolah(k)&&s.masuk!==k&&k>s.mulai&&!G.diKampung){s.bolos++;s.nilai=clamp(s.nilai-1.2,30,100);note('Kemarin kamu bolos '+(s.j==='kuliah'?'kuliah':'sekolah')+' ('+s.bolos+' kali). Nilaimu turun.','bad');if(s.bolos%5===0){addStat('bahagia',-12);note(s.j==='kuliah'?'Dosen wali memanggilmu karena sering absen.':'Ibu dipanggil wali kelas karena kamu sering bolos. Ibu kecewa.','bad')}}
+ if((s.j==='kuliah'||s.j==='s2')&&(day()-s.mulai)%30===0&&day()>s.mulai&&!G.tag.some(t=>t.id==='ukt'))G.tag.push({id:'ukt',jml:s.j==='s2'?1500000:500000,due:day()+14})}
+function ekstra10(id,it){if(id==='sekolah'||id==='kampus'){sekolahMenu(id,it);return id==='kampus'?'Kampus negeri kota ini.':'Sekolah negeri kota ini.'}return null}
+NAMATAG.ukt='UKT kuliah';
+pPinjol=(f=>function(){if(G.umur<18){toast('Pinjaman cuma untuk umur 18 tahun ke atas.','bad');return}return f.apply(this,arguments)})(pPinjol);
+/* ================= versi 9.3: syarat ijazah, S2, dan orang dalam ================= */
+const IJ={cafe:[1,2,2,3],mini:[2,2,3],gudang:[1,2,2,3],resto:[0,1,2,2],kantor:[2,3,3,4],it:[2,3,3,4],satpam:[2,2,3],instruktur:[3,3,4]},IJN=['tanpa ijazah','SMP','SMA','S1','S2'];
+const sarjana=()=>G.edu==='s1'||G.edu==='s2';
+const pelajar=()=>!!G.sek&&(G.sek.j==='smp'||G.sek.j==='sma');
+function ijz(){if(G.edu==='s2')return 4;if(G.edu==='s1')return 3;if(G.edu==='sma')return 2;if(G.sek)return G.sek.j==='smp'?0:1;return 1}
+const PETINGGI={cafe:['Pak Yudi','pemilik Cafe Senja'],mini:['Bu Meli','manajer area minimarket'],gudang:['Pak Tigor','kepala gudang ekspedisi'],resto:['Chef Anwar','kepala dapur Resto Nusantara'],kantor:['Pak Hendra','direktur perusahaan'],it:['Bu Sinta','kepala divisi IT'],satpam:['Pak Darmono','kepala keamanan gedung'],instruktur:['Bu Wulan','kepala LKP Tunas Karya']};
+const ordal=k=>Math.max((G.ordal&&G.ordal[k])||0,k==='cafe'?akrab('rina')*.6:0,(k==='kantor'||k==='it'||k==='satpam')?akrab('ratna')*.6:0);
+const odStatus=v=>v>=80?'Orang kepercayaan':v>=50?'Orang dalam':v>=25?'Sudah dikenal':v>0?'Baru kenal':'Belum kenal';
+function odNaik(k,v){if(!G.ordal)G.ordal={};if(!G.ordalT)G.ordalT={};const b=G.ordal[k]||0;G.ordal[k]=clamp(b+v*(1+G.sk.komunikasi*.06)*(.6+penampilan()/250),0,100);G.ordalT[k]=day();
+ if(b<50&&G.ordal[k]>=50)note('Kamu sekarang punya orang dalam: '+PETINGGI[k][0]+', '+PETINGGI[k][1]+'. Melamar dan naik pangkat di sana jadi lebih gampang.','good');else if(b<80&&G.ordal[k]>=80)note(PETINGGI[k][0]+' sudah menganggapmu orang kepercayaannya.','good')}
+function pOrdal(pid){const it=[{html:'Kenal dekat dengan petinggi itu modal. <b>25</b>: peluang diterima naik. <b>50</b> (orang dalam): peluang naik banyak, syarat skill turun 1, naik pangkat 40% lebih cepat. <b>80</b>: hampir pasti diterima, syarat skill turun 2. Ijazah tetap wajib, dan rekan kerja bisa sinis.'}],c=clock(),d=day();if(!G.odDay)G.odDay={};
+ for(const k in TRACKS){if(TRACKS[k].place!==pid)continue;const N=PETINGGI[k],v=ordal(k),back=()=>pOrdal(pid);
+  it.push({sec:N[0]+', '+N[1]},{html:'Kedekatan <b>'+Math.round(v)+'</b>/100 · '+odStatus(v)+bar(v,100)},
+   {t:'Sapa dan ngobrol sama '+N[0],d:'20 menit · sekali sehari',dis:G.odDay[k]===d?'Hari ini sudah.':(c<9*60||c>17*60)?'Beliau ada jam 09:00–17:00.':G.s.bersih<40?'Badanmu bau. Mandi dulu, jangan sampai malu.':null,fn:()=>act({label:'Ngobrol sama '+N[0]+'…',mins:20,sk:{komunikasi:.04},done:()=>{G.odDay[k]=d;odNaik(k,3)},msg:N[0]+pick([': "Anak muda rajin begini jarang, lho."',': "Mampir lagi kapan-kapan."',': "Oh, kamu yang kemarin itu, ya."'])})},
+   {t:'Traktir makan siang',d:'1 jam · jam 11:00–14:00 · tiga hari sekali',r:rp(75000),dis:(G.odDay[k+'_m']||-9)>d-3?'Baru saja traktir. Jangan terlalu kelihatan.':(c<11*60||c>14*60)?'Makan siang jam 11:00–14:00.':puasaAktif()?'Lagi puasa.':null,fn:()=>act({label:'Makan siang bareng '+N[0]+'…',mins:60,cost:75000,eff:{lapar:55,bahagia:6},done:()=>{G.odDay[k+'_m']=d;odNaik(k,9)},msg:N[0]+' cerita banyak soal kerjaan. Kamu jadi tahu apa yang dicari di sana.',cls:'good'})});
+  if(G.oleh&&!G.olehDiberi['od_'+k])it.push({t:'Bawakan oleh-oleh dari kampung',d:'Kesan baik',fn:()=>{G.olehDiberi['od_'+k]=1;odNaik(k,12);toast(N[0]+': "Wah, repot-repot. Terima kasih, ya."','good');save(true);back()}})}
+ openSheet('🤝 Orang dalam','Bangun hubungan dengan petinggi di sini.',it,()=>placeMenu(pid))}
+function ekstra11(id,it){if(Object.keys(TRACKS).some(k=>TRACKS[k].place===id)){const ks=Object.keys(TRACKS).filter(k=>TRACKS[k].place===id),top=Math.max(...ks.map(ordal));
+  it.push({sec:'Koneksi'},{t:'🤝 Orang dalam',d:ks.map(k=>PETINGGI[k][0]).join(', ')+' · kedekatan tertinggi '+Math.round(top),dis:G.umur<16?'Belum waktunya mikirin ini.':null,fn:()=>pOrdal(id)})}
+ if(id==='kampus')it.push({t:'Daftar S2 (Magister, kelas malam)',d:'60 hari masuk, Senin–Jumat 18:30–21:00. Bisa sambil kerja. UKT Rp 1.500.000 tiap 30 hari.',r:rp(3000000),dis:G.sek?'Selesaikan dulu studimu yang sekarang.':G.edu==='s2'?'Kamu sudah bergelar S2.':G.edu!=='s1'?'Butuh ijazah S1.':null,fn:()=>act({label:'Daftar program magister…',mins:90,cost:3000000,eff:{bahagia:15},done:()=>{G.sek={j:'s2',hari:0,nilai:75,bolos:0,masuk:day(),mulai:day()}},msg:'Kamu resmi mahasiswa S2. Kelas mulai besok jam 18:30.',cls:'good'})})}
+function hariBaru11(){if(G.ordal)for(const k in G.ordal)if(G.ordal[k]>0&&day()-((G.ordalT&&G.ordalT[k])||0)>10)G.ordal[k]=Math.max(0,G.ordal[k]-.5)}
+SEK.s2={n:'kuliah S2',p:'Mahasiswa S2',tempat:'kampus',butuh:60,saku:0,jam:18.5,pulang:21,hari:5};
 /* ================= loop ================= */
 const SKY=[[0,0x070b1c,0x101a36],[4.6,0x0d1530,0x24345e],[5.7,0x3d6aa8,0xf3a777],[7.5,0x3f8fd8,0xbfe3f5],[16,0x3a86cf,0xb7ddf2],[17.5,0x4a6fb0,0xf6a566],[18.5,0x1c2552,0x6a4a78],[19.6,0x070b1c,0x101a36],[24,0x070b1c,0x101a36]];
 const cA=new THREE.Color(),cB=new THREE.Color(),sunDir=new THREE.Vector3(.4,.8,.45);let nightF=0;
@@ -2673,13 +2830,14 @@ function update(dt){
   let jx=inp.jx,jy=inp.jy;const k=inp.keys;
   if(k.w||k.s||k.a||k.d||k.arrowup||k.arrowdown){jx=(k.d?1:0)-(k.a?1:0);jy=((k.w||k.arrowup)?1:0)-((k.s||k.arrowdown)?1:0);const n=Math.hypot(jx,jy)||1,f=k.shift?1:.7;jx=jx/n*f;jy=jy/n*f}
   if(k.arrowleft){inp.cy+=dt*2.2;inp.dragT=.5}if(k.arrowright){inp.cy-=dt*2.2;inp.dragT=.5}
+  if(Math.hypot(jx,jy)>.12)P.tuju=null;else{const at=arahTuju(dt);if(at){jx=at[0];jy=at[1]}}
   const l=Math.hypot(jx,jy),ox=P.x,oz=P.z;
   if(l>.12){const fx=Math.sin(inp.cy),fz=Math.cos(inp.cy),rx=-fz,rz=fx;let mx=fx*jy+rx*jx,mz=fz*jy+rz*jx;const ml=Math.hypot(mx,mz);mx/=ml;mz/=ml;
    const sp=G.naik?23*Math.min(l,1):l>.85?10.5:6.5*Math.min(1,l/.7);P.x+=mx*sp*dt;P.z+=mz*sp*dt;
    if(G.naik&&G.motor&&!(MI&&MI.jenis==='kurir')){G.bensin=Math.max(0,G.bensin-dt*.14*Math.min(l,1));if(G.bensin<=0){G.naik=false;note('Bensin motormu habis. Isi di Dealer Motor Bekas.','bad')}}
    const tr=Math.atan2(mx,mz);let d=tr-P.rot;d=Math.atan2(Math.sin(d),Math.cos(d));P.rot+=d*Math.min(1,dt*(G.naik?5:10));
    P.ph+=dt*sp*(sp>8?.95:1.25);P.amp=lerp(P.amp||0,sp>8?1.15:.8,Math.min(1,dt*10));
-   if(inp.camId===null&&inp.dragT<=0){let cd=P.rot-inp.cy;cd=Math.atan2(Math.sin(cd),Math.cos(cd));if(Math.abs(cd)<2.2)inp.cy+=cd*Math.min(1,dt*(TOUCH?2.1:1.4))}
+   if(inp.camId===null&&inp.dragT<=0){let cd=P.rot-inp.cy;cd=Math.atan2(Math.sin(cd),Math.cos(cd));if(Math.abs(cd)<2.2)inp.cy+=cd*Math.min(1,dt*[0,.8,2.1][G.kam===undefined?1:G.kam])}
    collide();
    /* running a red light on the motorbike: entering the junction box from an arm whose signal is red */
    if(G.naik&&tilangT<=0){for(const X of XS){const a=Math.abs(ox-X.x),b=Math.abs(oz-X.z),a2=Math.abs(P.x-X.x),b2=Math.abs(P.z-X.z);
@@ -2693,7 +2851,7 @@ function update(dt){
   if(near&&waypoint===near.id){waypoint=null;beacon.visible=false}
   zebraNow=zebraAt(P.x,P.z);misiNear=misiFrame();
  }
- if(G){P.mesh.position.set(P.x,0,P.z);P.mesh.rotation.y=P.rot;motor.visible=G.naik;pose(P.mesh,P.ph,P.amp||0,G.naik);holdUmb(P.mesh,wx.rain>.3&&G.payung&&!G.naik);wargaFrame(dt)}
+ if(G){P.mesh.position.set(P.x,0,P.z);P.mesh.rotation.y=P.rot;motor.visible=G.naik;pose(P.mesh,P.ph,P.amp||0,G.naik);P.mesh.userData.inn.position.z=0;aksiPose();if(menu||busy)P.tuju=null;tujuRing.visible=!!P.tuju;holdUmb(P.mesh,wx.rain>.3&&G.payung&&!G.naik);wargaFrame(dt)}
  const ab=$('#actBtn');if(G&&(zNear||misiNear||near||nearW)&&!menu&&!busy){const tx=zNear?zNear.n:misiNear?misiLabel():near?'Masuk '+near.n:(akrab(nearW.id)>0?'Sapa ':'Kenalan dengan ')+nearW.n;if(ab.textContent!==tx)ab.textContent=tx;if(ab.style.display!=='block')ab.style.display='block'}else if(ab.style.display!=='none')ab.style.display='none';
  /* camera */
  const dist=(G&&G.naik?16:12.5)*inp.zoom,cp=inp.cp,hx=Math.sin(inp.cy),hz=Math.cos(inp.cy);
@@ -2730,7 +2888,7 @@ function begin(){
  zonaLepas();kSpot=null;migrate();P.x=G.px;P.z=G.pz;P.rot=G.rot||0;inp.cy=P.rot;waypoint=null;beacon.visible=false;
  buildStats();refreshRukoSign();lastHud='';acc.sky=9;updateHUD();
  $('#start').style.display='none';$('#hud').style.display='block';aInit();joyRest();if(!G.diKampung&&(Math.abs(P.x)>105||Math.abs(P.z)>105)){const b=G.zback||{x:PL.rumah.dx,z:PL.rumah.dz+1.5,rot:Math.PI};P.x=b.x;P.z=b.z;P.rot=b.rot||0;inp.cy=P.rot}
- if(!G.profil)setTimeout(()=>{if(G&&!G.profil&&!menuBuka()&&!busy)pProfil(true)},1300);
+ sosok();if(!G.profil)setTimeout(()=>{if(G&&!G.profil&&!menuBuka()&&!busy)pProfil(true)},1300);else if(!G.tut)setTimeout(()=>{if(G&&!G.tut)tutMulai()},1300);
 }
 $('#bMasuk').onclick=()=>doAuth('masuk');$('#bDaftar').onclick=()=>doAuth('daftar');$('#aPass').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth('masuk')});
 if(AUTH.token&&AUTH.user)showGameBox();else showAuth();
