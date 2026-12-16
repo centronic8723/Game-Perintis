@@ -303,7 +303,7 @@ async function sync(){
  if(CL.syncing||CL.conflict||!AUTH.token)return;CL.syncing=true;const st=$('#cloudSt');
  try{
   const s=await fetchSave(),g=s.g,m=getMeta(),moved=m.rev!==s.rev;
-  CL.ready=true;CL.ok=true;CL.rev=s.rev;st.textContent='Simpanan online aktif. Progres tersimpan di akun '+AUTH.user+'.';
+  CL.ready=true;CL.ok=true;CL.rev=s.rev;st.textContent='Simpanan online aktif. Progres tersimpan di akun '+AUTH.user+'. (versi '+VERSI+')';
   if(!G){
    const local=best;alt=null;
    if(!local){best=g}
@@ -1458,6 +1458,13 @@ function checkCrit(){
 function tp(p){P.x=p.dx;P.z=p.dz+(p.side==='s'?1:-1);G.naik=false}
 
 /* ================= UI helpers ================= */
+const VERSI='8.1';let laporT={};
+function lapor(e,di){try{const m=String((e&&e.message)||e).slice(0,120),st=String((e&&e.stack)||'').split('\n').slice(0,3).join(' ').replace(/https?:\/\/[^\s)]*\//g,'').slice(0,140),k=di+m,now=Date.now();
+ if(di!=='loop'){busy=false;$('#fade').classList.remove('on')}
+ if(laporT[k]&&now-laporT[k]<15000)return;laporT[k]=now;
+ if(G&&G.log){G.log.unshift('⚠️ ERROR v'+VERSI+' ['+di+'] '+m+' · '+st);if(G.log.length>40)G.log.pop()}
+ const d=document.createElement('div');d.className='toast bad';d.style.pointerEvents='auto';d.textContent='⚠️ Ada error ('+di+'): '+m+'. Ketuk untuk tutup, lalu kirim fotonya ke pembuat game.';d.onclick=()=>d.remove();$('#toasts').appendChild(d);setTimeout(()=>d.remove(),20000)}catch(_){}}
+addEventListener('error',e=>lapor(e.error||e.message,'skrip'));addEventListener('unhandledrejection',e=>lapor(e.reason,'proses'));
 function toast(m,cls){const w=$('#toasts');const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=m;w.appendChild(d);while(w.children.length>3)w.firstChild.remove();setTimeout(()=>d.remove(),4200)}
 const stEl={};
 function buildStats(){const w=$('#stats');w.innerHTML='';for(const k in STN){const r=document.createElement('div');r.className='st';r.innerHTML=STN[k]+'<div class="bar"><i></i></div>';w.appendChild(r);stEl[k]=r.querySelector('i')}}
@@ -1519,7 +1526,7 @@ function act(a){
  if(busy)return;
  if(a.cost&&!mampu(a.cost)){toast(tunaiSaja()&&punya()>=a.cost?'Di sini cuma terima tunai. Tarik uang dulu di ATM.':'Uangmu nggak cukup ('+rp(a.cost)+').','bad');return}
  busy=true;closeSheet();$('#fadeTx').textContent=a.label;$('#fade').classList.add('on');
- setTimeout(()=>{
+ setTimeout(()=>{try{
   if(a.cost)bayarKonteks(a.cost);
   passTime(a.mins||0,a.o);
   if(a.eff)for(const k in a.eff)addStat(k,a.eff[k]);
@@ -1531,7 +1538,7 @@ function act(a){
   const crit=checkCrit();checkGoals();save(true);lastHud='';updateHUD();
   $('#fade').classList.remove('on');busy=false;
   if(G.diKampung){curPlace=null;curW=null;kampungView()}else if(!crit&&a.reopen!==false&&curPlace)placeMenu(curPlace);else if(!crit&&a.reopen!==false&&curW)wargaMenu(curW);else{curPlace=null;curW=null}
- },950);
+ }catch(e){lapor(e,'kegiatan');updateHUD()}},950);
 }
 
 /* ================= menus ================= */
@@ -1691,7 +1698,7 @@ function phone(){
   {t:'Cara main',d:'Panduan singkat',fn:pHelp},
   {t:'Mulai dari awal',d:'Hapus permainan ini',fn:()=>confirmSheet('Mulai dari awal?','Semua progres '+G.nama+' akan dihapus.','Ya, hapus',()=>{try{localStorage.removeItem(saveKey())}catch(e){}CL.dirty=null;CL.rev=0;setMeta(true);api('DELETE','simpan').catch(()=>{});G=null;best=null;alt=null;closeSheet();$('#hud').style.display='none';$('#start').style.display='flex';showCont()},phone)}];
  it.push({t:'Keluar akun',d:'Akun '+AUTH.user+' · '+(CL.ready&&CL.ok?'progres sudah tersimpan online':'belum tersinkron, cek koneksi'),fn:async()=>{save(true);await cloudFlush();logout()}});
- openSheet('📱 HP '+G.nama,rp(G.uang)+' di dompet · '+CUACA[G.cuaca.k].ic+' '+CUACA[G.cuaca.k].n,it);
+ openSheet('📱 HP '+G.nama,'v'+VERSI+' · '+rp(G.uang)+' di dompet · '+CUACA[G.cuaca.k].ic+' '+CUACA[G.cuaca.k].n,it);
 }
 function bar(v,max){return '<div class="bar"><i style="width:'+(v/max*100)+'%;background:var(--acc)"></i></div>'}
 function pStatus(){
@@ -2185,7 +2192,7 @@ const pup=e=>{if(e.pointerId===inp.joyId){inp.joyId=null;inp.jx=inp.jy=0;joyRest
 cvs.addEventListener('pointerup',pup);cvs.addEventListener('pointercancel',pup);
 cvs.addEventListener('wheel',e=>{e.preventDefault();setZoom(inp.zoom*(e.deltaY>0?1.1:.9))},{passive:false});
 let near=null;
-function aksi(){if(!G||busy||menuBuka())return;if(misiNear&&MI)misiAksi();else if(near)placeMenu(near.id);else if(nearW)wargaMenu(nearW)}
+function aksi(){if(!G||busy||menuBuka())return;try{if(misiNear&&MI)misiAksi();else if(near)placeMenu(near.id);else if(nearW)wargaMenu(nearW)}catch(e){lapor(e,'menu')}}
 function toggleMotor(){if(!G||!boleMotor())return;if(!G.naik&&!(MI&&MI.jenis==='kurir')&&G.bensin<=0){toast('Bensin habis. Isi dulu di Dealer Motor Bekas.','bad');return}G.naik=!G.naik;updateHUD()}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
  if(['arrowup','arrowdown','arrowleft','arrowright',' ','tab'].includes(k))e.preventDefault();
@@ -2355,7 +2362,7 @@ function fpsWatch(raw){
  else{GFX='rendah';renderer.setPixelRatio(1);toast('Grafis diturunkan ke Rendah supaya lebih lancar.')}
  try{localStorage.setItem('merintis_gfx',GFX)}catch(e){}acc.fps=0}
 let running=true,camD=12.5;
-function frame(t){if(!running)return;const raw=(t-lastT)/1000||0,dt=Math.min(.05,raw);lastT=t;update(dt);renderer.render(scene,camera);if(raw<1)fpsWatch(raw);requestAnimationFrame(frame)}
+function frame(t){if(!running)return;const raw=(t-lastT)/1000||0,dt=Math.min(.05,raw);lastT=t;try{update(dt);renderer.render(scene,camera);if(raw<1)fpsWatch(raw)}catch(e){lapor(e,'loop')}requestAnimationFrame(frame)}
 
 /* ================= start ================= */
 function begin(){
